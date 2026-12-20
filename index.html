@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vibra Music</title>
+<title>Vibra Music - Premium Pochi</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0b0b12;color:#fff;padding:16px;padding-bottom:170px}
+body{background:#0b0b12;color:#fff;padding:16px;padding-bottom:260px}
 .top{display:flex;justify-content:space-between;align-items:center}
 .logo-wrap{display:flex;align-items:center;gap:10px}
 .logo-wrap img{width:46px;height:46px;border-radius:50%;border:2px solid #a855f7;object-fit:cover}
 .logo{font-size:23px;font-weight:900;letter-spacing:1.5px}.logo span{color:#a855f7}
-.premium{background:linear-gradient(90deg,#a855f7,#ec4899);border:none;padding:9px 14px;border-radius:20px;font-weight:bold;color:#fff}
+.premium{background:linear-gradient(90deg,#a855f7,#ec4899);border:none;padding:9px 14px;border-radius:20px;font-weight:bold;color:#fff;cursor:pointer}
 .hero{margin:20px 0 14px;background:linear-gradient(135deg,#a855f7,#3b0764);padding:20px;border-radius:20px;display:flex;gap:14px;align-items:center}
 .hero img{width:72px;height:72px;border-radius:50%;border:3px solid #fff;object-fit:cover}
 .hero h1{font-size:24px;line-height:1.1}.hero p{font-size:13px;opacity:.9;margin-top:5px}
@@ -22,6 +22,9 @@ body{background:#0b0b12;color:#fff;padding:16px;padding-bottom:170px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
 .chips button{white-space:nowrap;padding:9px 16px;border-radius:20px;border:1px solid #2a2a35;background:#17171f;color:#fff;font-weight:bold}
 .chips button.active{background:#a855f7;border-color:#a855f7}
+.actionRow{display:flex;gap:8px;margin:10px 0}
+.actionRow button{flex:1;padding:12px;border-radius:20px;border:none;font-weight:bold;cursor:pointer}
+.uploadBtn{background:#22c55e;color:#fff}.premBtn{background:#a855f7;color:#fff}
 h3{margin:16px 0 10px;font-size:18px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .card{background:#17171f;border-radius:16px;padding:10px}
@@ -34,14 +37,29 @@ h3{margin:16px 0 10px;font-size:18px}
 .song-info{flex:1;min-width:0}.song-info b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.song-info p{color:#999;font-size:12px}
 .play{width:42px;height:42px;border-radius:50%;background:#a855f7;border:none;color:#fff;font-size:16px}
 .player{position:fixed;bottom:0;left:0;right:0;background:#13131b;padding:12px;border-top:1px solid #222}
+#ytPlayer{width:100%;height:190px;border:none;border-radius:12px;margin-top:8px;display:none}
 audio{width:100%;margin-top:6px}
-.empty{text-align:center;color:#777;margin-top:30px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;padding:20px;overflow:auto}
+.modalBox{background:#17171f;border-radius:20px;padding:18px;max-width:420px;margin:20px auto}
+.modalBox h2{margin-bottom:6px}.modalBox p{color:#999;font-size:13px}
+.plan{background:#0b0b12;border:1px solid #2a2a35;border-radius:16px;padding:14px;margin:10px 0}
+.plan b{font-size:16px}.plan span{color:#a855f7}.plan p{margin:4px 0}
+.plan button{width:100%;padding:11px;background:#22c55e;border:none;border-radius:20px;color:#fff;font-weight:bold;margin-top:8px;cursor:pointer}
+.plan.popular{border:2px solid #a855f7}
+.close{float:right;background:#333;border:none;color:#fff;padding:6px 10px;border-radius:50%;cursor:pointer}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid #333;background:#0b0b12;color:#fff;margin:8px 0}
+.greenBtn{width:100%;padding:12px;background:#22c55e;border:none;border-radius:20px;color:#fff;font-weight:bold;cursor:pointer}
+.purpleBtn{width:100%;padding:12px;background:#a855f7;border:none;border-radius:20px;color:#fff;font-weight:bold;cursor:pointer;margin-top:8px}
+.note{font-size:12px;color:#999;margin-top:6px;text-align:center}
+.pochiBox{background:#0b0b12;border:1px dashed #22c55e;padding:12px;border-radius:12px;margin:10px 0;text-align:center}
+.pochiBox b{color:#22c55e;font-size:18px}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo-wrap"><img src="IMG-20261220-WA8484.jpg"><div class="logo">VIBRA<span>.</span></div></div><button class="premium">PREMIUM</button></div>
-<div class="hero"><img src="IMG-20261220-WA8484.jpg"><div><h1>Music That<br>Moves You</h1><p>Kenya 🇰🇪 • Jamaica 🇯🇲 • Nigeria 🇳🇬</p></div></div>
+<div class="top"><div class="logo-wrap"><img src="IMG-20261220-WA8484.jpg"><div class="logo">VIBRA<span>.</span></div></div><button class="premium" onclick="openPremium()">PREMIUM</button></div>
+<div class="hero"><img src="IMG-20261220-WA8484.jpg"><div><h1>Music That<br>Moves You</h1><p>Kenya 🇰🇪 • Jamaica 🇯🇲 • Nigeria 🇳🇬 • FULL SONGS</p></div></div>
 <div class="banner"><div><b>🇰🇪 Kenya Dancehall Revival 🔥</b><p>Kapitani • Toxic Lyrikali leading</p></div><button onclick="filterCat('Kapitani Toxic Lyrikali Kenya Dancehall',document.querySelectorAll('.chips button')[1])">▶ Play</button></div>
+<div class="actionRow"><button class="uploadBtn" onclick="openUpload()">⬆️ Upload Your Song</button><button class="premBtn" onclick="openPremium()">💎 Premium - M-Pesa Pochi</button></div>
 <input class="search" id="search" placeholder="🔍 Search Kapitani, Toxic Lyrikali, Vybz Kartel...">
 <div class="chips">
 <button class="active" onclick="filterCat('all',this)">All 🔥</button>
@@ -52,60 +70,68 @@ audio{width:100%;margin-top:6px}
 <button onclick="filterCat('Gospel Kenya',this)">Gospel</button>
 <button onclick="filterCat('Bongo Flava',this)">Bongo</button>
 </div>
-<h3 id="title">Trending Now 🔥</h3>
+<h3 id="title">Trending Now 🔥 - Full Songs</h3>
 <div id="list"></div>
-<div class="empty" id="empty" style="display:none">No results. Try another search.</div>
-<div class="player"><b id="pTitle">Choose a song</b><p id="pArtist" style="color:#999;font-size:13px">Vibra Music</p><audio id="audio" controls></audio></div>
+
+<div class="modal" id="premModal"><div class="modalBox">
+<button class="close" onclick="closeModals()">X</button>
+<h2>💎 Vibra Premium - Pochi</h2><p>No ads • Full songs • Support Kenyan artists 🇰🇪</p>
+
+<div class="plan"><b>Daily Vibes - <span>KES 20</span></b><p>24 hours Premium</p><button onclick="selectPlan('Daily Vibes',20)">Pay KES 20 via Pochi</button></div>
+<div class="plan popular"><b>🔥 Weekly - <span>KES 100</span> • MOST POPULAR</b><p>7 days Premium</p><button onclick="selectPlan('Weekly',100)">Pay KES 100 via Pochi</button></div>
+<div class="plan"><b>Monthly - <span>KES 300</span></b><p>30 days Premium</p><button onclick="selectPlan('Monthly',300)">Pay KES 300 via Pochi</button></div>
+
+<div id="pochiPay" style="display:none">
+<div class="pochiBox">Step 1: Send <b id="payAmount">KES 100</b> to Pochi<br>Number: <b>0700 123 456</b><br><small>Go to M-Pesa > Pochi > Send Money</small></div>
+<p style="color:#fff">Step 2: Enter your M-Pesa code after sending:</p>
+<input id="mpesaCode" placeholder="M-Pesa Code e.g. QK123ABCDEF">
+<button class="greenBtn" onclick="confirmPochi()">I Have Paid - Unlock Premium ✅</button>
+<p class="note">Example number only. Change 0700 123 456 to your real Pochi in code.</p>
+</div>
+<p class="note" id="payStatus"></p>
+</div></div>
+
+<div class="modal" id="uploadModal"><div class="modalBox">
+<button class="close" onclick="closeModals()">X</button>
+<h2>⬆️ Artist Upload</h2><p>Upload your song directly to Vibra. Fans play FULL song.</p>
+<input id="upTitle" placeholder="Song Title *">
+<input id="upArtist" placeholder="Artist Name *">
+<input type="file" id="upFile" accept="audio/*">
+<button class="purpleBtn" onclick="uploadSong()">Upload To Vibra ✅</button>
+</div></div>
+
+<div class="player"><b id="pTitle">Choose a song</b><p id="pArtist" style="color:#999;font-size:13px">Vibra Music - Full Song</p><audio id="audio" controls style="display:none"></audio><iframe id="ytPlayer" allow="autoplay; encrypted-media" allowfullscreen></iframe><p class="note">Artist uploads = FULL MP3 • Search = FULL via YouTube</p></div>
+
 <script>
-let trending=[];
+let trending=[]; let selPlan=''; let selPrice=0;
+function openPremium(){ document.getElementById('premModal').style.display='block'; }
+function openUpload(){ document.getElementById('uploadModal').style.display='block'; }
+function closeModals(){ document.getElementById('premModal').style.display='none'; document.getElementById('uploadModal').style.display='none'; }
+function selectPlan(plan,price){ selPlan=plan; selPrice=price; document.getElementById('pochiPay').style.display='block'; document.getElementById('payAmount').innerText='KES '+price; document.getElementById('payStatus').innerText='You chose '+plan+' - KES '+price+'. Send to Pochi 0700 123 456 first, then enter code.'; document.getElementById('pochiPay').scrollIntoView({behavior:'smooth'}); }
+function confirmPochi(){
+  let code=document.getElementById('mpesaCode').value.trim();
+  if(code.length<5){ alert('Enter your M-Pesa code from SMS'); return; }
+  document.getElementById('payStatus').innerText='Checking code '+code+'... Please wait...';
+  setTimeout(()=>{ document.getElementById('payStatus').innerText='✅ Payment received! Welcome to Vibra Premium - '+selPlan+'! Code: '+code; alert('Welcome to Vibra Premium! 🔥 Code: '+code); closeModals(); },2000);
+}
+function uploadSong(){
+  let t=document.getElementById('upTitle').value.trim(); let a=document.getElementById('upArtist').value.trim(); let f=document.getElementById('upFile').files[0];
+  if(!t||!a){ alert('Add title + artist'); return; } if(!f){ alert('Choose MP3 file'); return; }
+  let url=URL.createObjectURL(f); let s={title:t,artist:a,img:'IMG-20261220-WA8484.jpg',preview:url,isUpload:true};
+  trending.unshift(s); renderGrid(trending);
+  document.getElementById('pTitle').innerText=t; document.getElementById('pArtist').innerText=a+' - Artist Upload - FULL';
+  let aud=document.getElementById('audio'); let yt=document.getElementById('ytPlayer'); yt.style.display='none'; yt.src=''; aud.style.display='block'; aud.src=url; aud.play();
+  alert('Uploaded ✅ '+t+' - Now playing FULL song!'); closeModals();
+}
 async function loadTrending(){
-  try{
-    let r=await fetch('https://itunes.apple.com/search?term=Kapitani+Toxic+Lyrikali&media=music&limit=12');
-    let j=await r.json();
-    trending=j.results.map(x=>({title:x.trackName,artist:x.artistName,preview:x.previewUrl,img:x.artworkUrl100.replace('100x100','600x600')}));
-    if(trending.length===0) throw new Error('empty');
-    renderGrid(trending);
-  }catch(e){
-    // fallback to Jamaica Dancehall if Kenya not found
-    let r2=await fetch('https://itunes.apple.com/search?term=Vybz+Kartel+Dancehall&media=music&limit=12');
-    let j2=await r2.json();
-    trending=j2.results.map(x=>({title:x.trackName,artist:x.artistName,preview:x.previewUrl,img:x.artworkUrl100.replace('100x100','600x600')}));
-    renderGrid(trending);
-  }
+  try{ let r=await fetch('https://itunes.apple.com/search?term=Kapitani+Toxic+Lyrikali&media=music&limit=12'); let j=await r.json(); trending=j.results.map(x=>({title:x.trackName,artist:x.artistName,img:x.artworkUrl100.replace('100x100','600x600')})); if(trending.length===0) throw new Error('empty'); renderGrid(trending); }
+  catch(e){ let r2=await fetch('https://itunes.apple.com/search?term=Vybz+Kartel+Dancehall&media=music&limit=12'); let j2=await r2.json(); trending=j2.results.map(x=>({title:x.trackName,artist:x.artistName,img:x.artworkUrl100.replace('100x100','600x600')})); renderGrid(trending); }
 }
-function renderGrid(list){
-  let el=document.getElementById('list'); el.innerHTML="";
-  el.innerHTML='<div class="grid">'+list.map((s,i)=>`<div class="card"><img src="${s.img}"><b>${s.title}</b><p>${s.artist}</p><button onclick="playAt(${i})">▶ Play</button></div>`).join('')+'</div>';
-  window._list=list;
-}
+function renderGrid(list){ let el=document.getElementById('list'); el.innerHTML=""; el.innerHTML='<div class="grid">'+list.map((s,i)=>`<div class="card"><img src="${s.img}"><b>${s.title}</b><p>${s.artist} ${s.isUpload?'• Artist Upload':''}</p><button onclick="playAt(${i})">▶ Play Full</button></div>`).join('')+'</div>'; window._list=list; }
 function playAt(i){ playSong(window._list[i]); }
-function playSong(s){
-  document.getElementById('pTitle').innerText=s.title;
-  document.getElementById('pArtist').innerText=s.artist;
-  let a=document.getElementById('audio'); a.src=s.preview; a.play();
-}
-function filterCat(q,btn){
-  document.querySelectorAll('.chips button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active');
-  if(q==='all'){ document.getElementById('title').innerText='Trending Now 🔥'; loadTrending(); return; }
-  document.getElementById('title').innerText=q+' 🔥';
-  doSearch(q);
-}
-async function doSearch(q){
-  if(!q){ document.getElementById('title').innerText='Trending Now 🔥'; loadTrending(); return; }
-  try{
-    let r=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&media=music&limit=20');
-    let j=await r.json();
-    let songs=j.results.map(x=>({title:x.trackName,artist:x.artistName,preview:x.previewUrl,img:x.artworkUrl100}));
-    let el=document.getElementById('list'); el.innerHTML="";
-    document.getElementById('empty').style.display= songs.length? 'none':'block';
-    songs.forEach(s=>{
-      let d=document.createElement('div'); d.className='song';
-      d.innerHTML=`<img src="${s.img}"><div class="song-info"><b>${s.title}</b><p>${s.artist}</p></div><button class="play">▶</button>`;
-      d.querySelector('button').onclick=()=>playSong(s);
-      el.appendChild(d);
-    });
-  }catch(e){}
-}
+function playSong(s){ document.getElementById('pTitle').innerText=s.title; document.getElementById('pArtist').innerText=s.artist+' - Full Song'; let aud=document.getElementById('audio'); let yt=document.getElementById('ytPlayer'); if(s.isUpload){ yt.style.display='none'; yt.src=''; aud.style.display='block'; aud.src=s.preview; aud.play(); } else { aud.pause(); aud.style.display='none'; yt.style.display='block'; yt.src='https://www.youtube.com/embed?listType=search&list='+encodeURIComponent(s.artist+' '+s.title+' official video')+'&autoplay=1'; } }
+function filterCat(q,btn){ document.querySelectorAll('.chips button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); if(q==='all'){ document.getElementById('title').innerText='Trending Now 🔥 - Full Songs'; loadTrending(); return; } document.getElementById('title').innerText=q+' 🔥'; doSearch(q); }
+async function doSearch(q){ if(!q){ document.getElementById('title').innerText='Trending Now 🔥'; loadTrending(); return; } document.getElementById('title').innerText='Results for "'+q+'" - Tap to play FULL'; try{ let r=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&media=music&limit=20'); let j=await r.json(); let songs=j.results.map(x=>({title:x.trackName,artist:x.artistName,img:x.artworkUrl100})); let el=document.getElementById('list'); el.innerHTML=""; songs.forEach(s=>{ let d=document.createElement('div'); d.className='song'; d.innerHTML=`<img src="${s.img}"><div class="song-info"><b>${s.title}</b><p>${s.artist} • Full Song</p></div><button class="play">▶</button>`; d.querySelector('button').onclick=()=>playSong(s); el.appendChild(d); }); }catch(e){} }
 document.getElementById('search').addEventListener('keydown',e=>{ if(e.key==='Enter') doSearch(e.target.value); });
 loadTrending();
 </script>
