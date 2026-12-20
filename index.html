@@ -6,85 +6,64 @@
 <title>Vibra Music</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0a0a0f;color:#fff;padding:16px;padding-bottom:230px}
+body{background:#08080d;color:#fff;padding:18px;padding-bottom:160px}
 .top{display:flex;justify-content:space-between;align-items:center}
 .logo-wrap{display:flex;align-items:center;gap:10px}
-.logo-wrap img{width:55px;height:55px;border-radius:50%;border:2px solid #a855f7;object-fit:cover}
-.logo{font-size:26px;font-weight:900;letter-spacing:2px}.logo span{color:#a855f7}
-.premium{background:#a855f7;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:bold}
-.hero{margin:18px 0}.hero h1{font-size:28px}.hero h1 span{color:#a855f7}.hero p{color:#aaa;margin-top:6px}
-.search{width:100%;padding:12px;border-radius:25px;border:1px solid #333;background:#1a1a22;color:#fff;margin:10px 0}
-.row{display:flex;gap:8px}.row button{flex:1;padding:11px;border-radius:25px;border:none;font-weight:bold;cursor:pointer}
-.add{background:#a855f7;color:#fff}.yt{background:#1a1a22;color:#fff;border:1px solid #333 !important}
-.vibra-convert{background:#15151d;padding:14px;border-radius:14px;margin:10px 0;border:1px solid #2a2a35}
-.vibra-convert b{font-size:15px}.vibra-convert p{font-size:13px;color:#aaa;margin:4px 0 10px}
-.vibra-convert input{width:100%;padding:11px;border-radius:25px;border:1px solid #333;background:#0a0a0f;color:#fff;margin-bottom:8px}
-.vibra-convert button{width:100%;padding:11px;background:#a855f7;color:#fff;border:none;border-radius:20px;font-weight:bold;cursor:pointer}
-.song{background:#15151d;padding:12px;border-radius:14px;margin-bottom:12px}
-.song-top{display:flex;gap:12px;align-items:center}
-.song img{width:52px;height:52px;border-radius:8px;object-fit:cover;background:#333}
-.song-info{flex:1}.song-info b{font-size:15px}.song-info p{color:#aaa;font-size:13px}
-.btns{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-.btns button{padding:8px 12px;border-radius:20px;border:none;font-size:13px;font-weight:bold;cursor:pointer}
-.playB{background:#a855f7;color:#fff}.dl{background:#22c55e;color:#fff}.lyr{background:#fff;color:#000}.vid{background:#1a1a22;color:#fff;border:1px solid #333}.mp3B{background:#a855f7;color:#fff}
-.player{position:fixed;bottom:0;left:0;right:0;background:#15151d;padding:12px;border-top:1px solid #333}
-audio{width:100%;margin-top:6px}
-#ytPlayer{width:100%;height:190px;border:none;border-radius:12px;display:none;margin-top:8px}
-#lyricsBox{display:none;background:#1a1a22;padding:14px;border-radius:14px;margin-top:12px;white-space:pre-wrap;max-height:300px;overflow:auto;font-size:14px;line-height:1.6}
-#addBox{display:none;background:#1a1a22;padding:14px;border-radius:14px;margin:10px 0}
-#addBox input{width:100%;padding:10px;border-radius:10px;border:1px solid #333;background:#0a0a0f;color:#fff;margin-bottom:8px}
-#addBox button{width:100%;padding:11px;background:#a855f7;border:none;border-radius:20px;color:#fff;font-weight:bold}
+.logo-wrap img{width:48px;height:48px;border-radius:50%;border:2px solid #a855f7;object-fit:cover}
+.logo{font-size:24px;font-weight:900;letter-spacing:2px}.logo span{color:#a855f7}
+.premium{background:#a855f7;color:#fff;border:none;padding:9px 15px;border-radius:20px;font-weight:bold}
+.hero{margin:22px 0;text-align:center}
+.hero img{width:110px;height:110px;border-radius:50%;border:3px solid #a855f7;object-fit:cover;margin-bottom:12px}
+.hero h1{font-size:30px;line-height:1.1}.hero h1 span{color:#a855f7}
+.hero p{color:#999;margin-top:8px;font-size:14px}
+.search{width:100%;padding:14px 18px;border-radius:30px;border:1px solid #2a2a35;background:#15151d;color:#fff;margin:14px 0;font-size:15px}
+.song{display:flex;gap:12px;align-items:center;background:#15151d;padding:12px;border-radius:16px;margin-bottom:10px}
+.song img{width:55px;height:55px;border-radius:12px;object-fit:cover}
+.song-info{flex:1}.song-info b{font-size:15px}.song-info p{color:#999;font-size:13px}
+.play{width:44px;height:44px;border-radius:50%;background:#a855f7;border:none;color:#fff;font-size:18px;cursor:pointer}
+.player{position:fixed;bottom:0;left:0;right:0;background:#111118;padding:14px;border-top:1px solid #222}
+audio{width:100%;margin-top:8px}
+.empty{text-align:center;color:#777;margin-top:40px}
+.empty h2{font-size:20px;color:#aaa}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo-wrap"><img src="logo.png"><div class="logo">VIBRA<span>.</span></div></div><button class="premium">VIBRA PREMIUM</button></div>
-<div class="hero"><h1>Music That<br><span>Moves You</span></h1><p>Search. Play. Download. Lyrics. Video. Made by Bravin 🇰🇪</p></div>
-
-<div class="vibra-convert">
-<b>⚡ Vibra Convert</b><p>Get any song for offline listening</p>
-<input id="ytLink" placeholder="Paste song link here...">
-<button onclick="convertYT()">Get Song in Vibra</button>
-</div>
-
-<input class="search" id="search" placeholder="🔍 Search any song, artist... then press Enter">
-<div class="row"><button class="add" onclick="toggleAdd()">➕ Add Song</button><button class="yt" onclick="searchYouTube()">▶ Watch Video</button></div>
-<div id="addBox"><b>Add Song</b><br><br><input id="aTitle" placeholder="Song Title"><input id="aArtist" placeholder="Artist"><input id="aLink" placeholder="Song Link (optional)"><button onclick="addSong()">Add To Vibra ✅</button></div>
-<h3 style="margin-top:14px" id="listTitle">Trending Now 🔥</h3>
+<div class="top"><div class="logo-wrap"><img src="logo.png"><div class="logo">VIBRA<span>.</span></div></div><button class="premium">PREMIUM</button></div>
+<div class="hero"><img src="logo.png"><h1>Music That<br><span>Moves You</span></h1><p>Made by Bravin in Kenya 🇰🇪</p></div>
+<input class="search" id="search" placeholder="🔍 Search any song...">
+<h3>Discover 🔥</h3>
 <div id="list" style="margin-top:12px"></div>
-<div id="lyricsBox"></div>
-<div class="player"><b id="pTitle">Choose a song</b><p id="pArtist" style="color:#aaa">Vibra Music</p><audio id="audio" controls></audio><iframe id="ytPlayer" allow="autoplay; encrypted-media" allowfullscreen></iframe><br><small id="status">Vibra - All in one</small></div>
+<div class="empty" id="empty"><h2>Search to find music</h2><p>Type a song above and press Enter</p></div>
+<div class="player"><b id="pTitle">Choose a song</b><p id="pArtist" style="color:#999">Vibra Music</p><audio id="audio" controls></audio></div>
 <script>
-let mySongs=JSON.parse(localStorage.getItem('vibra_my')||'[]');
-const baseSongs=[
-{title:"Lattry",artist:"Squash",src:"Squash_-_Lattry__Official_Video_(256k).mp3",type:"mp3",img:""},
-{title:"Life Changes",artist:"Skeng",src:"Skeng_-_Life_Changes__Official_Music_Video_(256k).mp3",type:"mp3",img:""},
-];
-let all=[...baseSongs,...mySongs];
-function getYTId(u){ if(!u) return ""; let m=u.match(/(?:v=|youtu\.be\/|shorts\/)([a-zA-Z0-9_-]{11})/); return m?m[1]:""; }
-function convertYT(){
-  let link=document.getElementById('ytLink').value.trim();
-  if(!link){ alert('Paste a song link first!'); return; }
-  let id=getYTId(link);
-  if(!id){ alert('That link is not working. Copy again from YouTube.'); return; }
-  window.open('https://ytmp3.cc/en/?url=https://www.youtube.com/watch?v='+id,'_blank');
-  document.getElementById('status').innerText='Vibra Convert opened - press Download there';
+let listEl=document.getElementById('list');
+let emptyEl=document.getElementById('empty');
+function render(songs){
+  listEl.innerHTML="";
+  if(!songs || songs.length===0){ emptyEl.style.display='block'; return; }
+  emptyEl.style.display='none';
+  songs.forEach(s=>{
+    let d=document.createElement('div'); d.className='song';
+    d.innerHTML=`<img src="${s.img}"><div class="song-info"><b>${s.title}</b><p>${s.artist}</p></div><button class="play">▶</button>`;
+    d.querySelector('button').onclick=()=>{
+      document.getElementById('pTitle').innerText=s.title;
+      document.getElementById('pArtist').innerText=s.artist;
+      let a=document.getElementById('audio'); a.src=s.preview; a.play();
+    };
+    listEl.appendChild(d);
+  });
 }
-function ytToMp3ForSong(s){
-  if(s.ytId){ window.open('https://ytmp3.cc/en/?url=https://www.youtube.com/watch?v='+s.ytId,'_blank'); return; }
-  window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(s.artist+' '+s.title+' official video'),'_blank');
-  alert('Find the video, copy its link, then paste it in Vibra Convert at the top!');
+async function doSearch(q){
+  if(!q){ render([]); return; }
+  try{
+    let r=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&media=music&limit=20');
+    let j=await r.json();
+    let songs=j.results.map(x=>({title:x.trackName,artist:x.artistName,preview:x.previewUrl,img:x.artworkUrl100}));
+    render(songs);
+  }catch(e){ render([]); }
 }
-function toggleAdd(){ let b=document.getElementById('addBox'); b.style.display=b.style.display==='none'?'block':'none'; }
-function addSong(){ let t=document.getElementById('aTitle').value.trim(); let a=document.getElementById('aArtist').value.trim(); let l=document.getElementById('aLink').value.trim(); if(!t){alert('Type title');return;} let ytId=getYTId(l); let s={title:t,artist:a||'Unknown',src:l,type:ytId?'youtube':'custom',ytId:ytId,img:""}; mySongs.push(s); localStorage.setItem('vibra_my',JSON.stringify(mySongs)); all=[...baseSongs,...mySongs]; document.getElementById('aTitle').value="";document.getElementById('aArtist').value="";document.getElementById('aLink').value=""; toggleAdd(); render(); alert('Added ✅ '+t); }
-function playSong(s){ document.getElementById('pTitle').innerText=s.title; document.getElementById('pArtist').innerText=s.artist; let aud=document.getElementById('audio'); let yt=document.getElementById('ytPlayer'); if(s.type==='youtube'&&s.ytId){aud.pause();aud.style.display='none';yt.style.display='block';yt.src='https://www.youtube.com/embed/'+s.ytId+'?autoplay=1';} else { yt.style.display='none'; yt.src=''; aud.style.display='block'; aud.src=s.preview||s.src; aud.play(); } }
-function downloadSong(s){ let url=s.preview||s.src; if(!url||s.type==='youtube'){ ytToMp3ForSong(s); return; } let a=document.createElement('a'); a.href=url; a.download=s.artist+' - '+s.title+'.mp3'; a.target='_blank'; document.body.appendChild(a); a.click(); a.remove(); }
-async function showLyrics(s){ let box=document.getElementById('lyricsBox'); box.style.display='block'; box.innerText='Loading lyrics for '+s.title+'...'; try{ let r=await fetch('https://api.lyrics.ovh/v1/'+encodeURIComponent(s.artist)+'/'+encodeURIComponent(s.title)); let j=await r.json(); if(j.lyrics) box.innerText='🎤 '+s.title+' - '+s.artist+'\n\n'+j.lyrics; else box.innerText='No lyrics found for this song yet.'; }catch(e){ box.innerText='Lyrics not available - check internet.'; } box.scrollIntoView({behavior:'smooth'}); }
-function showVideo(s){ let yt=document.getElementById('ytPlayer'); let aud=document.getElementById('audio'); if(s.ytId){ aud.pause(); yt.style.display='block'; yt.src='https://www.youtube.com/embed/'+s.ytId+'?autoplay=1'; } else { window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(s.artist+' '+s.title+' official video'),'_blank'); } document.getElementById('pTitle').innerText=s.title+' (Video)'; document.getElementById('pArtist').innerText=s.artist; }
-function render(show){ let el=document.getElementById('list'); el.innerHTML=""; let list=show||all; list.forEach(s=>{ let d=document.createElement('div'); d.className='song'; d.innerHTML=`<div class="song-top"><img src="${s.img||'logo.png'}"><div class="song-info"><b>${s.title}</b><p>${s.artist}</p></div></div><div class="btns"><button class="playB">▶ Play</button><button class="dl">⬇ Download</button><button class="mp3B">⚡ Convert</button><button class="lyr">🎤 Lyrics</button><button class="vid">📺 Video</button></div>`; d.querySelector('.playB').onclick=()=>playSong(s); d.querySelector('.dl').onclick=()=>downloadSong(s); d.querySelector('.mp3B').onclick=()=>ytToMp3ForSong(s); d.querySelector('.lyr').onclick=()=>showLyrics(s); d.querySelector('.vid').onclick=()=>showVideo(s); el.appendChild(d); }); if(list.length===0) el.innerHTML="<p style='color:#aaa'>No results.</p>"; }
-async function doSearch(q){ if(!q){document.getElementById('listTitle').innerText="Trending Now 🔥";render();return;} document.getElementById('listTitle').innerText='Results for "'+q+'" 🌍'; let local=all.filter(s=>s.title.toLowerCase().includes(q.toLowerCase())||s.artist.toLowerCase().includes(q.toLowerCase())); render(local); try{ let r=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&media=music&limit=20'); let j=await r.json(); let net=j.results.map(x=>({title:x.trackName,artist:x.artistName,preview:x.previewUrl,type:"preview",img:x.artworkUrl100})); render([...local,...net]); }catch(e){} }
 document.getElementById('search').addEventListener('keydown',e=>{ if(e.key==='Enter') doSearch(e.target.value); });
-function searchYouTube(){ let q=document.getElementById('search').value.trim(); if(!q){alert('Type a song first in search');return;} window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q+' official music video'),'_blank'); }
-render();
+render([]);
 </script>
 </body>
 </html>
