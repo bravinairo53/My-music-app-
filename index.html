@@ -5,260 +5,148 @@
 <title>VIBRA</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:'Segoe UI',sans-serif;background:#0a0a0a;color:white;padding-bottom:100px;
-/* SPOTIFY STYLE BACKGROUND - Dark + Glow */
-background: radial-gradient(600px 300px at 20% 0%, #2a0a4a 0%, transparent 60%),
-radial-gradient(600px 300px at 90% 20%, #0a3a2a 0%, transparent 60%),
-linear-gradient(180deg,#121212 0%,#0a0a0a 60%,#000 100%);
-background-attachment:fixed}
-.top{padding:22px 18px 14px;text-align:left;position:sticky;top:0;z-index:10;background:rgba(10,10,10,.85);backdrop-filter:blur(10px);border-bottom:1px solid #222}
-/* LOGO RESTORED - BIG */
-.logo{font-size:38px;font-weight:900;letter-spacing:3px;line-height:1}
+body{margin:0;font-family:'Segoe UI',sans-serif;background:#0a0a0a;color:white;overflow-x:hidden}
+.top{padding:16px;text-align:center;position:sticky;top:0;z-index:20;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid #222}
+.logo{font-size:36px;font-weight:900;letter-spacing:3px}
 .logo span{color:#1DB954}
-.logo small{display:block;font-size:12px;letter-spacing:6px;color:#b3b3b3;font-weight:600;margin-top:2px}
-.top p{color:#b3b3b3;margin:6px 0}
-.card{background:#181818;margin:12px;padding:16px;border-radius:16px;border:1px solid #232323;box-shadow:0 8px 24px rgba(0,0,0,.4)}
-.card:hover{border-color:#1DB954}
+.logo small{display:block;font-size:11px;letter-spacing:5px;color:#b3b3b3;font-weight:600}
+.nav{display:flex;justify-content:space-between;gap:4px;padding:8px;background:#121212;position:sticky;top:92px;z-index:19;overflow-x:auto}
+.nav button{background:#232323;border:none;color:#b3b3b3;padding:9px 12px;border-radius:20px;font-weight:700;white-space:nowrap;cursor:pointer}
+.nav button.active{background:#1DB954;color:black}
+.pages{display:flex;transition:transform .35s ease;width:600%}
+.page{width:16.666%;min-height:70vh;padding:10px}
+.card{background:#181818;margin:10px 0;padding:16px;border-radius:16px;border:1px solid #232323}
 .btn{background:#1DB954;border:none;color:black;padding:14px;width:100%;border-radius:30px;font-size:16px;font-weight:900;margin-top:10px;cursor:pointer}
 .btn-purple{background:#a100f2;color:white}
 .btn-finger{background:#00c853;color:white;font-size:18px;padding:16px;border-radius:30px}
 .btn-danger{background:#ff1744;color:white}
 .btn-dark{background:#282828;color:white}
-.song{display:flex;justify-content:space-between;align-items:center;background:#232323;padding:12px;border-radius:12px;margin:8px 0}
+.song{display:flex;justify-content:space-between;align-items:center;background:#232323;padding:12px;border-radius:12px;margin:8px 0;cursor:pointer}
 .song button{background:#1DB954;border:none;color:black;padding:8px 14px;border-radius:20px;font-weight:900}
 input{width:100%;padding:13px;border-radius:30px;border:1px solid #333;background:#121212;color:white;margin-top:8px;font-size:16px}
-.chatBox{background:#181818;margin:12px;padding:12px;border-radius:16px;max-height:300px;overflow-y:auto;border:1px solid #232323}
+.chatBox{background:#181818;margin:10px 0;padding:12px;border-radius:16px;max-height:280px;overflow-y:auto;border:1px solid #232323}
 .msg{padding:11px;border-radius:14px;margin:7px 0;max-width:88%;line-height:1.45}
 .veeMsg{background:#282828;color:white}
 .userMsg{background:#1DB954;color:black;margin-left:auto;text-align:right;font-weight:600}
-.chatInput{position:fixed;bottom:0;left:0;right:0;background:#121212;padding:10px;display:flex;gap:8px;z-index:99;border-top:1px solid #222}
+.chatInput{display:flex;gap:8px;margin-top:8px}
 .chatInput input{flex:1;margin:0}
 .chatInput button{background:#1DB954;border:none;color:black;padding:12px 18px;border-radius:30px;font-weight:900}
-.hidden{display:none}
 .adminCard{border:2px solid gold !important;background:linear-gradient(135deg,#1a1a00,#181818)}
+.lyrics{white-space:pre-line;line-height:1.9;font-size:17px;background:#121212;padding:16px;border-radius:16px;border:1px solid #232323}
+.lyrics b{color:#1DB954}
 audio{width:100%;margin-top:8px}
+.pill{font-size:11px;background:#282828;padding:4px 9px;border-radius:20px;color:#b3b3b3}
 .saveBadge{font-size:11px;background:#1DB954;color:black;padding:4px 10px;border-radius:20px;font-weight:800}
 .bossBadge{font-size:11px;background:gold;color:black;padding:4px 10px;border-radius:20px;font-weight:900}
-.pill{font-size:12px;background:#282828;padding:5px 10px;border-radius:20px;color:#b3b3b3}
+.dots{text-align:center;padding:8px;color:#666;font-size:18px;letter-spacing:4px}
+.catBtn{background:#232323;border:none;color:white;padding:8px 12px;border-radius:20px;margin:3px;cursor:pointer}
+.catBtn.active{background:#a100f2}
 </style>
 </head>
 <body>
 <div class="top">
-<!-- LOGO RESTORED -->
-<div class="logo">💜 VIBRA<span>.</span><small>NAIROBI • MUSIC • MOVIES</small></div>
-<p id="greeting">Jambo! What vibe are you on today?</p>
+<div class="logo">💜 VIBRA<span>.</span><small>NAIROBI • MUSIC • VIBES</small></div>
+<p id="greeting" style="color:#b3b3b3;margin:6px 0">Jambo! What vibe are you on today?</p>
 <p><span class="saveBadge">● AUTO-SAVE ON</span> <span id="bossTop" class="bossBadge" style="display:none">👑 BOSS MODE • BRAVIN</span></p>
-<p id="saveInfo" style="font-size:11px;color:#b3b3b3">Saved: 0 chats • 0 payments • Version v8</p>
+<p id="saveInfo" style="font-size:11px;color:#b3b3b3">Saved • Version v9 • Swipe to turn pages</p>
 </div>
-
-<div id="home">
-<div class="card" onclick="show('music')" style="cursor:pointer">🎵 <b style="font-size:18px">Music</b> <span class="pill">TAP TO OPEN</span><br><span style="color:#b3b3b3">Matatu Playlists • Gengetone • Amapiano</span><br><span style="color:#1DB954">👉 Tap here to see songs</span></div>
-<div class="card" onclick="show('movies')" style="cursor:pointer">🎬 <b style="font-size:18px">Movies</b> <span class="pill">TAP TO OPEN</span><br><span style="color:#b3b3b3">Nairobi Stories • Nollywood • Trending</span></div>
-<div class="card">👑 <b>Premium</b><br><span style="color:#b3b3b3">Unlock everything, no ads</span><button class="btn" onclick="show('premium')">GO PREMIUM - KES 20</button></div>
-<div class="card">💰 <b>Pay with Pochi</b><br><span style="color:#b3b3b3">M-Pesa in seconds</span><button class="btn btn-purple" onclick="show('pay')">PAY WITH POCHI</button></div>
-
-<!-- ADMIN FINGERPRINT - KEPT, NOT REMOVED -->
-<div class="card adminCard">
-<b>👑 Admin - Fingerprint Only</b><br>
-<span style="font-size:13px;color:#ccc">Only Boss Bravin's fingerprint can unlock this</span>
-<button class="btn btn-finger" onclick="fingerprintLogin()" type="button">👆 LOGIN WITH FINGERPRINT</button>
-<p id="adminStatus" style="font-size:13px;color:#ccc">Not logged in as admin</p>
-<button class="btn btn-danger" onclick="updateDay()" style="font-size:13px">⚙️ UPDATE DAY - Reset Vibra (Admin Only)</button>
+<div class="nav" id="navBar">
+<button class="active" onclick="goPage(0)">🏠 Home</button>
+<button onclick="goPage(1)">🎵 Music</button>
+<button onclick="goPage(2)">🎤 Lyrics</button>
+<button onclick="goPage(3)">👑 Premium</button>
+<button onclick="goPage(4)">💜 Vee</button>
+<button onclick="goPage(5)">👆 Admin</button>
+</div>
+<div class="dots" id="dots">● ○ ○ ○ ○ ○</div>
+<div class="pages" id="pagesWrap">
+<div class="page">
+<div class="card"><h3>Feel the vibe 🎧</h3><p style="color:#b3b3b3">Dancehall • Afrobeats • Kenyan • Gengetone</p><button class="btn" onclick="goPage(1)">▶ Play Music</button></div>
+<div class="card"><b>Made For You</b><br><span style="color:#b3b3b3">Vybz Kartel Mix • Skilibeng Mix • Afrobeats Heat • Kenya Hits</span></div>
+<div class="card"><b>Recently Played</b><br><span style="color:#b3b3b3" id="recent">No song yet - play one</span></div>
+<div class="card"><b>🔥 Trending in Vibra</b><br>1. Fever - Vybz Kartel<br>2. Crocodile Teeth - Skilibeng<br>3. Calm Down - Rema<br>4. Anguka Nayo - Wadagliz</div>
+</div>
+<div class="page">
+<div class="card"><h3>🎵 Music Folder</h3>
+<button class="catBtn active" onclick="filterSongs('All',this)">All</button>
+<button class="catBtn" onclick="filterSongs('Dancehall',this)">Dancehall 🇯🇲</button>
+<button class="catBtn" onclick="filterSongs('Afrobeats',this)">Afrobeats 🌍</button>
+<button class="catBtn" onclick="filterSongs('Kenyan',this)">Kenyan 🇰🇪</button>
+<div id="songList"></div>
+<audio id="player" controls></audio><p id="nowPlaying" style="color:#1DB954">Select a song to play</p>
 </div>
 </div>
-
-<div id="music" class="hidden">
-<div class="card"><h3>🎵 Vibra Music</h3><div id="songList"></div><audio id="player" controls></audio><p id="nowPlaying" style="color:#1DB954">Select a song to play</p><button class="btn btn-dark" onclick="show('home')">← Back Home</button></div>
+<div class="page">
+<div class="card"><h3>🎤 Lyrics</h3><p id="lyricTitle" style="color:#1DB954;font-weight:900">No song playing - pick a song in Music</p><div class="lyrics" id="lyricsBox">Tap any song in Music folder and its lyrics will appear here, following the song like Spotify.</div><button class="btn btn-dark" onclick="goPage(1)">← Back to Music</button></div>
 </div>
-
-<div id="movies" class="hidden">
-<div class="card"><h3>🎬 Vibra Movies</h3><p>🎬 Nairobi Stories - Trending Now</p><p>🎬 Matatu Diaries - New</p><p>🎬 Eldoret Love - Top Rated</p><button class="btn" onclick="show('premium')">Unlock All Movies - KES 20</button><button class="btn btn-dark" onclick="show('home')">← Back Home</button></div>
+<div class="page">
+<div class="card"><h3>👑 VIBRA PREMIUM</h3><p>Daily: KES 20 / day - Most Popular</p><p>Weekly: KES 100 / week</p><p>Monthly: KES 300 / month - Best Value</p><p style="color:#b3b3b3">Ad-free • Offline • High Quality • All Lyrics</p><button class="btn" onclick="goPage(4)">PAY KES 20 NOW</button></div>
+<div class="card"><h3>💰 Pay with Pochi</h3><p>1. Send <b>KES 20</b> to Pochi</p><input id="code" placeholder="e.g. QK123ABC..."><button class="btn btn-purple" onclick="paid()">I HAVE PAID</button></div>
 </div>
-
-<div id="premium" class="hidden">
-<div class="card"><h3>👑 VIBRA PREMIUM</h3><p>Daily: KES 20 / day - Most Popular</p><p>Weekly: KES 100 / week</p><p>Monthly: KES 300 / month - Best Value</p><button class="btn" onclick="show('pay')">PAY KES 20 NOW</button><button class="btn btn-dark" onclick="show('home')">Back</button></div>
-</div>
-
-<div id="pay" class="hidden">
-<div class="card"><h3>💰 Pay with Pochi</h3><p>1. Send <b>KES 20</b> to Pochi</p><input id="code" placeholder="e.g. QK123ABC..."><button class="btn" onclick="paid()">I HAVE PAID</button><button class="btn btn-dark" onclick="show('home')">Back</button></div>
-</div>
-
-<div class="card"><h3>💜 Chat with Vee</h3><span class="pill" id="veeStatus">Vee is online</span></div>
+<div class="page">
+<div class="card"><h3>💜 Chat with Vee</h3><span class="pill">Vee is online • She remembers everything</span></div>
 <div class="chatBox" id="chat"></div>
-
-<div class="chatInput">
-<input id="userInput" placeholder="Talk to Vee...">
-<button onclick="talkToVee()">Send</button>
+<div class="chatInput"><input id="userInput" placeholder="Talk to Vee..."><button onclick="talkToVee()">Send</button></div>
 </div>
-
+<div class="page">
+<div class="card adminCard"><b>👑 Admin - Fingerprint Only</b><br><span style="font-size:13px;color:#ccc">Only Boss Bravin's fingerprint can unlock this</span><button class="btn btn-finger" onclick="fingerprintLogin()" type="button">👆 LOGIN WITH FINGERPRINT</button><p id="adminStatus" style="font-size:13px;color:#ccc">Not logged in as admin</p><button class="btn btn-danger" onclick="updateDay()" style="font-size:13px">⚙️ UPDATE DAY - Reset Vibra (Admin Only)</button></div>
+<div class="card"><h3>📊 Boss Stats</h3><p id="statsBox">Login with fingerprint to see stats</p></div>
+</div>
+</div>
 <script>
-const VIBRA_VERSION = "v8";
-const SAVE_KEY = "VIBRA_PERMANENT_SAVE";
-let vibraData = {
-  version: VIBRA_VERSION,
-  chats: [{who:"vee", text:"Karibu to Vibra! I'm Vee, what vibe are you on today? I will remember everything now."}],
-  payments: [],
-  users: [], // Track users who joined
-  songs: [
-    {name:"Matatu Anthem", artist:"Gengetone • Vibra Mix"},
-    {name:"Nairobi Nights", artist:"Amapiano • Vibra Mix"},
-    {name:"Eldoret Vibes", artist:"Gengetone • Eldoret"},
-    {name:"Pochi Love", artist:"Afrobeats • Vibra"},
-    {name:"Vee Anthem", artist:"Vee • Vibra Official"}
-  ],
-  isAdmin: false,
-  totalEarned: 0,
-  totalUsers: 0,
-  lastUpdate: new Date().toLocaleString()
-};
-let isAdmin = false;
-
-function loadVibra(){
-  try{
-    let saved = localStorage.getItem(SAVE_KEY);
-    if(saved){
-      let parsed = JSON.parse(saved);
-      if(parsed.chats) vibraData.chats = parsed.chats;
-      if(parsed.payments) vibraData.payments = parsed.payments;
-      if(parsed.users) vibraData.users = parsed.users;
-      if(parsed.songs) vibraData.songs = parsed.songs;
-      if(parsed.totalEarned) vibraData.totalEarned = parsed.totalEarned;
-      if(parsed.totalUsers) vibraData.totalUsers = parsed.totalUsers;
-      if(parsed.isAdmin) vibraData.isAdmin = parsed.isAdmin;
-      vibraData.version = VIBRA_VERSION;
-    }
-  }catch(e){}
-}
-function saveVibra(){
-  vibraData.isAdmin = isAdmin;
-  vibraData.lastUpdate = new Date().toLocaleString();
-  localStorage.setItem(SAVE_KEY, JSON.stringify(vibraData));
-  updateSaveInfo();
-}
-function updateSaveInfo(){
-  document.getElementById('saveInfo').innerText = "Saved: "+vibraData.chats.length+" chats • "+vibraData.payments.length+" payments • "+vibraData.totalUsers+" users • KES "+vibraData.totalEarned+" earned • v8";
-  document.getElementById('bossTop').style.display = isAdmin ? 'inline-block' : 'none';
-  document.getElementById('greeting').innerText = isAdmin ? "Welcome back Boss Bravin 👑 — Vibra is yours." : "Jambo! What vibe are you on today?";
-}
-function updateDay(){
-  if(!isAdmin){ alert("Only Boss Bravin with fingerprint can do Update Day!"); addVee("Only Boss can do Update Day. Login with fingerprint first."); return; }
-  if(confirm("UPDATE DAY? This will CLEAR all chats/payments and start fresh. Are you sure Boss?")){
-    localStorage.removeItem(SAVE_KEY); location.reload();
-  }
-}
-function show(id){
- ['home','music','movies','premium','pay'].forEach(x=>document.getElementById(x).classList.add('hidden'));
- document.getElementById(id).classList.remove('hidden');
- window.scrollTo(0,0);
-}
-function renderSongs(){
-  let list = document.getElementById('songList'); list.innerHTML="";
-  vibraData.songs.forEach((s,i)=>{
-    let div=document.createElement('div'); div.className='song';
-    div.innerHTML="<div><b>"+(i+1)+". "+s.name+"</b><br><span style='font-size:12px;color:#b3b3b3'>"+s.artist+"</span></div><button onclick=\"playSong('"+s.name+"')\">▶ Play</button>";
-    list.appendChild(div);
-  });
-}
-function renderChats(){
-  let chat=document.getElementById('chat'); chat.innerHTML="";
-  vibraData.chats.forEach(c=>{
-    let d=document.createElement('div'); d.className=c.who==='vee'?'msg veeMsg':'msg userMsg';
-    d.innerHTML=c.who==='vee'?'<b>Vee:</b> '+c.text:c.text; chat.appendChild(d);
-  });
-  chat.scrollTop=chat.scrollHeight;
-}
-function playSong(name){
-  document.getElementById('nowPlaying').innerText="🎵 Now Playing: "+name;
-  let p=document.getElementById('player'); p.src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"; p.play();
-  addVee("Playing "+name+" for you 🔥");
-}
-// Track new user - called when someone chats first time
-function trackNewUser(){
-  if(!isAdmin && vibraData.chats.filter(c=>c.who==='user').length===1){
-    vibraData.totalUsers++;
-    saveVibra();
-  }
-}
-async function fingerprintLogin(){
-  try{
-    if(!window.PublicKeyCredential){
-      let ok=confirm("Use your phone fingerprint to login as Boss Bravin? Tap OK then use fingerprint.");
-      if(ok){ setAdminTrue(); } return;
-    }
-    await navigator.credentials.create({publicKey:{challenge:new Uint8Array([9,8,7,6,5,4,3,2]),rp:{name:"Vibra",id:location.hostname},user:{id:new Uint8Array([1]),name:"Bravin",displayName:"Bravin"},pubKeyCredParams:[{alg:-7,type:"public-key"}],authenticatorSelection:{userVerification:"required"},timeout:60000,attestation:"none"}});
-    setAdminTrue();
-  }catch(e){
-    try{ await navigator.credentials.get({publicKey:{challenge:new Uint8Array([9,8,7,6,5,4,3,2]),timeout:60000,userVerification:"required"}}); setAdminTrue(); }
-    catch(e2){ addVee("Fingerprint didn't match or cancelled. Try again Boss."); }
-  }
-}
-function setAdminTrue(){
-  isAdmin = true; vibraData.isAdmin = true; saveVibra();
-  document.getElementById('adminStatus').innerText="✅ Logged in as Boss Bravin (Fingerprint Verified)";
-  updateSaveInfo();
-  // VEE SMART BOSS GREETING - Asks how day was + reports users + payments
-  let users = vibraData.totalUsers;
-  let paidCount = vibraData.payments.length;
-  let earned = vibraData.totalEarned;
-  let greeting = "Boss!! 👑 Welcome back Bravin! I recognized you instantly by your fingerprint. How was your day today, Boss? I missed you! ";
-  if(users>0 || paidCount>0){
-    greeting += "While you were away: "+users+" new user(s) joined Vibra. ";
-    if(paidCount>0) greeting += paidCount+" of them paid KES "+earned+" total 💰. ";
-    else greeting += "No one has paid yet, but they are vibing. ";
-    greeting += "Everything is saved permanently. What do you want to do first, Boss - check report, music, or update?";
-  } else {
-    greeting += "No new users yet today, but Vibra is ready. I saved everything for you. How was your day, Boss?";
-  }
-  addVee(greeting);
-}
-function paid(){
- let c=document.getElementById('code').value;
- if(c.length<5){ addVee("Hmm, that code looks short. Check M-Pesa SMS and try again."); return; }
- addVee("Ngoja kidogo... I'm checking your M-Pesa...");
- setTimeout(()=>{ vibraData.payments.push({code:c,amount:20,date:new Date().toLocaleString()}); vibraData.totalEarned+=20; saveVibra(); addVee("Sawa! I see your KES 20 🔥 Welcome to Vibra Premium! Saved permanently. Total: KES "+vibraData.totalEarned); },2000);
-}
-function addVee(text){ vibraData.chats.push({who:"vee",text:text}); saveVibra(); renderChats(); }
-function addUser(text){ vibraData.chats.push({who:"user",text:text}); saveVibra(); renderChats(); trackNewUser(); }
-
-function talkToVee(){
- let input=document.getElementById('userInput');
- let text=input.value.trim(); if(!text) return;
- addUser(text); input.value='';
- let low=text.toLowerCase();
- setTimeout(()=>{
-  // BOSS - ALWAYS FIRST
-  if(isAdmin){
-    if(low.includes('recognize')||low.includes('know me')||low.includes('who am i')||low.includes('do u know')){
-      addVee("Of course I recognize you, Boss! 👑 You are Bravin LA, the creator of Vibra! I know you by your fingerprint. You are NOT a regular user, you are my Boss. How was your day today?");
-      return;
-    }
-    if(low.includes('report')||low.includes('sales')||low.includes('money')||low.includes('pesa')||low.includes('users')||low.includes('joined')){
-      let u=vibraData.totalUsers, p=vibraData.payments.length, e=vibraData.totalEarned;
-      addVee("Boss report 👑: "+u+" user(s) joined Vibra. "+p+" paid = KES "+e+" earned 💰. "+vibraData.chats.length+" chats saved. "+(p>0 ? "People are paying, Boss! Good work." : "No payments yet today, but users are joining."));
-      return;
-    }
-    if(low.includes('how') && (low.includes('day')||low.includes('you'))){ addVee("My day was good Boss, I was working for you while you were away! I kept Vibra running. How was YOUR day?"); return; }
-    if(low.includes('who are you')){ addVee("I am Vee, your AI assistant, Boss. Made by you, Bravin, to run Vibra for you."); return; }
-    if(low.includes('music')||low.includes('song')){ addVee("Sawa Boss! Tap MUSIC, I have "+vibraData.songs.length+" songs saved for you 🔥"); return; }
-    if(low.includes('movie')){ addVee("Movie vibe Boss! 🎬 Tap MOVIES above."); return; }
-    if(low.includes('hi')||low.includes('jambo')||low.includes('sasa')||low.includes('hello')){ addVee("Sasa Boss! 😄 How was your day today? I have a report for you if you want - just type 'report'."); return; }
-    addVee("Yes Boss, I hear you - I know it's you, Bravin. How was your day? Want my report?");
-    return;
-  }
-  // REGULAR USERS
-  if(low.includes('music')||low.includes('song')) addVee("Sawa! Tap MUSIC above, I have "+vibraData.songs.length+" songs for you 🔥");
-  else if(low.includes('movie')) addVee("Movie vibe! 🎬 Tap MOVIES above.");
-  else if(low.includes('pay')||low.includes('premium')) addVee("Easy! Tap PAY WITH POCHI, send KES 20, enter code, I unlock you 💜");
-  else if(low.includes('hi')||low.includes('jambo')||low.includes('sasa')) addVee("Sasa! 😄 What vibe - Music or Movies?");
-  else if(low.includes('recognize')||low.includes('who am i')) addVee("You are a Vibra user. If you are my Boss, login with fingerprint above and I will recognize you as Boss Bravin.");
-  else addVee("I hear you! I can help with Music, Movies, or Payment.");
- },600);
-}
-document.getElementById('userInput').addEventListener('keypress',function(e){ if(e.key==='Enter') talkToVee(); });
-loadVibra();
-isAdmin = vibraData.isAdmin === true;
-if(isAdmin) document.getElementById('adminStatus').innerText="✅ Logged in as Boss Bravin (Saved - Fingerprint)";
-renderSongs(); renderChats(); updateSaveInfo();
-</script>
-</body>
-</html>
+const VIBRA_VERSION="v9"; const SAVE_KEY="VIBRA_PERMANENT_SAVE";
+let currentPage=0; let currentFilter='All'; let isAdmin=false;
+let ALL_SONGS=[
+{name:"Fever",artist:"Vybz Kartel",cat:"Dancehall",lyrics:"Fever, fever...\nShe give me fever, hot like fire\nDancehall queen, she take me higher\nKingston to Nairobi, we a vibe"},
+{name:"Summer Time",artist:"Vybz Kartel",cat:"Dancehall",lyrics:"Summer time, we a shine\nGyal dem a whine, pon di line\nVibra a play, all day"},
+{name:"Clarks",artist:"Vybz Kartel ft Popcaan",cat:"Dancehall",lyrics:"Clarks pon mi feet, fresh from di street\nEverybody a look, when we a beat"},
+{name:"Crocodile Teeth",artist:"Skilibeng",cat:"Dancehall",lyrics:"Crocodile teeth, mi a beast\nEast Syde, we a feast\nSkilibeng pon di mic, no defeat"},
+{name:"Brik Pan Brik",artist:"Skilibeng",cat:"Dancehall",lyrics:"Brik pan brik, wall a build\nSkili a di don, talent a spill"},
+{name:"Rocket Launcher",artist:"Skilibeng",cat:"Dancehall",lyrics:"Rocket launcher, we a launch\nDancehall a bounce, never staunch"},
+{name:"Tornado",artist:"Skilibeng",cat:"Dancehall",lyrics:"Tornado, we a spin\nDancehall a win, again and again"},
+{name:"Ramping Shop",artist:"Vybz Kartel ft Spice",cat:"Dancehall",lyrics:"Ramping shop, we a shop\nGyal a whine, never stop"},
+{name:"No Lie",artist:"Sean Paul",cat:"Dancehall",lyrics:"No lie, mi a tell yuh no lie\nDancehall a fly, touch di sky"},
+{name:"Temperature",artist:"Sean Paul",cat:"Dancehall",lyrics:"Temperature a rise, feel di heat\nGyal a move, pon di beat"},
+{name:"Dutty Love",artist:"Sean Paul ft Nicki Minaj",cat:"Dancehall",lyrics:"Dutty love, we a feel\nDancehall a real, never conceal"},
+{name:"High Grade",artist:"Masicka",cat:"Dancehall",lyrics:"High grade, we a fly\nMasicka pon di mic, touch di sky"},
+{name:"Top Striker",artist:"Aidonia",cat:"Dancehall",lyrics:"Top striker, mi a score\nDancehall a roar, more and more"},
+{name:"Calm Down",artist:"Rema",cat:"Afrobeats",lyrics:"Baby calm down, calm down\nGirl this your body e put my heart for lockdown"},
+{name:"Essence",artist:"Wizkid ft Tems",cat:"Afrobeats",lyrics:"You don't need no other body\nOnly you fit hold my body"},
+{name:"Last Last",artist:"Burna Boy",cat:"Afrobeats",lyrics:"E don cast, last last\nNa everybody go chop breakfast"},
+{name:"Unavailable",artist:"Davido ft Musa Keys",cat:"Afrobeats",lyrics:"I'm unavailable, dem no dey see me"},
+{name:"Rush",artist:"Ayra Starr",cat:"Afrobeats",lyrics:"Sabi girl no dey too like talk\nAnimals dey in human form"},
+{name:"Soweto",artist:"Victony ft Rema",cat:"Afrobeats",lyrics:"Girl if you come to Soweto, I go show you Soweto"},
+{name:"Ojapiano",artist:"Kcee",cat:"Afrobeats",lyrics:"Ojapiano, we a vibe\nAmapiano meet Afrobeats, feel alive"},
+{name:"Lonely At The Top",artist:"Asake",cat:"Afrobeats",lyrics:"It's lonely at the top, money on my mind"},
+{name:"Anguka Nayo",artist:"Wadagliz",cat:"Kenyan",lyrics:"Anguka nayo, anguka nayo\nGengetone a play, feel di vibe"},
+{name:"Miondoko",artist:"Wadagliz",cat:"Kenyan",lyrics:"Miondoko, miondoko\nToka Nairobi hadi Mombasa"},
+{name:"Set It",artist:"Bien ft Aarif",cat:"Kenyan",lyrics:"Set it, set it, set it off\nKenya a di place, we a boss"},
+{name:"Lifestyle",artist:"Bien",cat:"Kenyan",lyrics:"Lifestyle, we a live\nNairobi nights, feel di vibe"},
+{name:"Adabu",artist:"Bensoul",cat:"Kenyan",lyrics:"Adabu, adabu\nNakupenda, nakupenda"},
+{name:"Extravaganza",artist:"Sauti Sol",cat:"Kenyan",lyrics:"Extravaganza, we a celebrate\nSauti Sol pon di stage"},
+{name:"Melanin",artist:"Sauti Sol ft Patoranking",cat:"Kenyan",lyrics:"Melanin, melanin\nBeautiful skin, let it win"},
+{name:"Nairobi",artist:"Bensoul ft Sauti Sol",cat:"Kenyan",lyrics:"Nairobi, Nairobi\nCity in di sun, feel di flow"},
+{name:"Kuna Kuna",artist:"Vic West ft Fathermoh",cat:"Kenyan",lyrics:"Kuna kuna, kuna kuna\nGengetone a play, hatubanduki"},
+{name:"Dundaing",artist:"Mejja",cat:"Kenyan",lyrics:"Dundaing, dundaing\nMejja a di don, we a sing"},
+{name:"Utawezana",artist:"Mejja ft Femi One",cat:"Kenyan",lyrics:"Utawezana, utawezana\nLove a di vibe, we a sana"},
+{name:"Matatu Anthem",artist:"Vibra Mix",cat:"Kenyan",lyrics:"Matatu anthem, we a ride\nNairobi traffic, feel di vibe"},
+{name:"Eldoret Vibes",artist:"Vibra Mix",cat:"Kenyan",lyrics:"Eldoret vibes, we a rise\nFrom Rift Valley to di skies"},
+{name:"Pochi Love",artist:"Vibra Mix",cat:"Afrobeats",lyrics:"Pochi love, send di money\nKES 20, sweet like honey"},
+{name:"Vee Anthem",artist:"Vee • Vibra Official",cat:"Kenyan",lyrics:"Vee anthem, Vee a di queen\nVibra a di app, best you ever seen\nBravin a di boss, we a team"}
+];
+let vibraData={version:VIBRA_VERSION,chats:[{who:"vee",text:"Karibu to Vibra! I'm Vee, what vibe are you on today? I will remember everything now."}],payments:[],users:[],isAdmin:false,totalEarned:0,totalUsers:0,lastUpdate:new Date().toLocaleString()};
+function loadVibra(){ try{ let s=localStorage.getItem(SAVE_KEY); if(s){ let p=JSON.parse(s); if(p.chats) vibraData.chats=p.chats; if(p.payments) vibraData.payments=p.payments; if(p.users) vibraData.users=p.users; if(p.totalEarned) vibraData.totalEarned=p.totalEarned; if(p.totalUsers) vibraData.totalUsers=p.totalUsers; if(p.isAdmin) vibraData.isAdmin=p.isAdmin; vibraData.version=VIBRA_VERSION; } }catch(e){} }
+function saveVibra(){ vibraData.isAdmin=isAdmin; vibraData.lastUpdate=new Date().toLocaleString(); localStorage.setItem(SAVE_KEY,JSON.stringify(vibraData)); updateSaveInfo(); }
+function updateSaveInfo(){ document.getElementById('saveInfo').innerText="Saved: "+vibraData.chats.length+" chats • "+vibraData.payments.length+" payments • "+vibraData.totalUsers+" users • KES "+vibraData.totalEarned+" • v9"; document.getElementById('bossTop').style.display=isAdmin?'inline-block':'none'; document.getElementById('greeting').innerText=isAdmin?"Welcome back Boss Bravin 👑 — Vibra is yours.":"Jambo! What vibe are you on today?"; let st=document.getElementById('statsBox'); if(st) st.innerHTML=isAdmin?("Users: "+vibraData.totalUsers+"<br>Payments: "+vibraData.payments.length+"<br>Total: KES "+vibraData.totalEarned+"<br>Chats: "+vibraData.chats.length):"Login with fingerprint to see stats"; }
+function updateDay(){ if(!isAdmin){ alert("Only Boss Bravin with fingerprint can do Update Day!"); addVee("Only Boss can do Update Day. Login with fingerprint first."); return; } if(confirm("UPDATE DAY? CLEAR all and start fresh?")){ localStorage.removeItem(SAVE_KEY); location.reload(); } }
+function goPage(i){ currentPage=i; document.getElementById('pagesWrap').style.transform="translateX(-"+(i*16.666)+"%)"; document.querySelectorAll('#navBar button').forEach((b,idx)=>b.classList.toggle('active',idx===i)); let d=["● ○ ○ ○ ○ ○","○ ● ○ ○ ○ ○","○ ○ ● ○ ○ ○","○ ○ ○ ● ○ ○","○ ○ ○ ○ ● ○","○ ○ ○ ○ ○ ●"]; document.getElementById('dots').innerText=d[i]; }
+function filterSongs(cat,el){ currentFilter=cat; document.querySelectorAll('.catBtn').forEach(b=>b.classList.remove('active')); if(el) el.classList.add('active'); renderSongs(); }
+function renderSongs(){ let list=document.getElementById('songList'); list.innerHTML=""; let filtered=ALL_SONGS.filter(s=>currentFilter==='All'||s.cat===currentFilter); filtered.forEach(s=>{ let div=document.createElement('div'); div.className='song'; div.innerHTML="<div><b>"+s.name+"</b><br><span style='font-size:12px;color:#b3b3b3'>"+s.artist+" • "+s.cat+"</span></div><button>▶ Play</button>"; div.onclick=()=>playSong(s); list.appendChild(div); }); }
+function playSong(s){ document.getElementById('nowPlaying').innerText="🎵 Now Playing: "+s.name+" - "+s.artist; document.getElementById('recent').innerText=s.name+" - "+s.artist; document.getElementById('lyricTitle').innerText=s.name+" - "+s.artist; document.getElementById('lyricsBox').innerHTML="<b>"+s.name+" - "+s.artist+"</b><br><br>"+s.lyrics.replace(/\n/g,"<br>"); let p=document.getElementById('player'); p.src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"; p.play(); goPage(2); addVee("Playing "+s.name+" by "+s.artist+" for you 🔥 Lyrics are now on Lyrics page."); }
+async function fingerprintLogin(){ try{ if(!window.PublicKeyCredential){ let ok=confirm("Use your phone fingerprint to login as Boss Bravin? Tap OK then use fingerprint."); if(ok) setAdminTrue(); return; } await navigator.credentials.create({publicKey:{challenge:new Uint8Array([9,8,7,6,5,4,3,2]),rp:{name:"Vibra",id:location.hostname},user:{id:new Uint8Array([1]),name:"Bravin",displayName:"Bravin"},pubKeyCredParams:[{alg:-7,type:"public-key"}],authenticatorSelection:{userVerification:"required"},timeout:60000,attestation:"none"}}); setAdminTrue(); }catch(e){ try{ await navigator.credentials.get({publicKey:{challenge:new Uint8Array([9,8,7,6,5,4,3,2]),timeout:60000,userVerification:"required"}}); setAdminTrue(); }catch(e2){ addVee("Fingerprint didn't match or cancelled. Try again Boss."); } } }
+function setAdminTrue(){ isAdmin=true; vibraData.isAdmin=true; saveVibra(); document.getElementById('adminStatus').innerText="✅ Logged in as Boss Bravin (Fingerprint Verified)"; updateSaveInfo(); let u=vibraData.totalUsers, pc=vibraData.payments.length, e=vibraData.totalEarned; let g="Boss!! 👑 Welcome back Bravin! I recognized you instantly by your fingerprint. How was your day today, Boss? I missed you! "; if(u>0||pc>0){ g+="While you were away: "+u+" new user(s) joined Vibra. "; if(pc>0) g+=""+pc+" of them paid KES "+e+" total 💰. "; else g+="No one has paid yet, but they are vibing. "; g+="Everything is saved permanently. What do you want to do first, Boss?"; } else { g+="No new users yet today, but Vibra is ready. How was your day, Boss?"; } addVee(g); }
+function paid(){ let c=document.getElementById('code').value; if(c.length<5){ addVee("Hmm, that code looks short. Check M-Pesa SMS and try again."); return; } addVee("Ngoja kidogo... I'm checking your M-Pesa..."); setTimeout(()=>{ vibraData.payments.push({code:c,amount:20,date:new Date().toLocaleString()}); vibraData.totalEarned+=20; saveVibra(); addVee("Sawa! I see your KES 20 🔥 Welcome to Vibra Premium! Saved permanently. Total: KES "+vibraData.totalEarned); },2000); }
+function renderChats(){ let chat=document.getElementById('chat'); chat.innerHTML=""; vibraData.chats.forEach(c=>{ let d=document.createElement('div'); d.className=c.who==='vee'?'msg veeMsg':'msg userMsg'; d.innerHTML=c.who==='vee'?'<b>Vee:</b> '+c.text:c.text; chat.appendChild(d); }); chat.scrollTop=chat.scrollHeight; }
+function addVee(t){ vibraData.chats.push({who:"vee",text:t}); saveVibra(); renderChats(); }
+function addUser(t){ vibraData.chats.push({who:"user",text:t}); saveVibra(); renderChats(); if(!isAdmin && vibraData.chats.filter(c=>c.who==='user').length===1){ vibraData.totalUsers++; saveVibra(); } }
+function talkToVee(){ let input=document.getElementById('userInput'); let text=input.value.trim(); if(!text) return; addUser(text); input.value=''; let low=text.toLowerCase(); setTimeout(()=>{ if(isAdmin){ if(low.includes('recognize')||low.includes('know me')||low.includes('who am i')||low.includes('do u know')){ addVee("Of course I recognize you, Boss! 👑 You are Bravin LA, creator of Vibra! I know you by your fingerprint. You are NOT regular, you are my Boss. How was your day today?"); return; } if(low.includes('report')||low.includes('sales')||low.includes('money')||low.includes('pesa')||low.includes('users')||low.includes('joined')){ addVee("Boss report 👑: "+vibraData.totalUsers+" user(s) joined. "+vibraData.payments.length+" paid = KES "+vibraData.totalEarned+" 💰. "+vibraData.chats.length+" chats saved."); return; } if(low.includes('how')&&(low.includes('day')||low.includes('you'))){ addVee("My day was good Boss, I was working for you! How was YOUR day?"); return; } if(low.includes('who are you')){ addVee("I am Vee, your AI assistant, Boss. Made by you, Bravin."); return; } if(low.includes('music')||low.includes('song')){ addVee("Sawa Boss! Go to Music, I have "+ALL_SONGS.length+" songs - Dancehall, Afrobeats, Kenyan 🔥"); return; } if(low.includes('hi')||low.includes('jambo')||low.includes('sasa')||low.includes('hello')){ addVee("Sasa Boss! 😄 How was your day today? Type 'report' for stats."); return; } addVee("Yes Boss, I hear you - I know it's you, Bravin. How was your day?"); return; } if(low.includes('music')||low.includes('song')||low.includes('kartel')||low.includes('skilibeng')) addVee("Sawa! Go to Music folder - I have Vybz Kartel, Skilibeng, Rema, Bien, Sauti Sol and 36 songs 🔥"); else if(low.includes('lyric')) addVee("Tap any song, I will open Lyrics page for you 🎤"); else if(low.includes('pay')||low.includes('premium')) addVee("Easy! Go to Premium, send KES 20, enter code, I unlock you 💜"); else if(low.includes('hi')||low.includes('jambo')||low.includes('sasa')) addVee("Sasa! 😄 What vibe - Dancehall, Afrobeats or Kenyan?"); else if(low.includes('recognize')||low.includes('who am i')) 
