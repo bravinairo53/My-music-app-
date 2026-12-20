@@ -42,18 +42,16 @@ body{background:#0a0a0a;color:white;padding-bottom:120px}
 <body>
 <div class="top"><div class="logo">VIBRA<span> 🎵</span></div><div class="pill" id="statusPill">Free Trial</div></div>
 <div class="hero"><p>🔥 Made by Bravin in Kenya</p><h1>Music That<br>Hits Different.</h1><p>Afro • Amapiano • Gengetone • Gospel</p><button onclick="playSong(0)">▶ Play Now</button></div>
-
-<div class="premium-box" id="premiumBox">
+<div class="premium-box">
 <h2>VIBRA PREMIUM 👑</h2>
 <p>1 Month FREE for everyone</p>
 <p>Then only <b style="color:white">50 KSh / month</b> via M-Pesa</p>
-<p>• No ads • Download songs • High quality</p>
 <button onclick="goPremium()">Go Premium - Start FREE Month</button>
-<button class="admin-btn" onclick="adminFingerprint()">👆 Admin Fingerprint Login</button>
+<button class="admin-btn" onclick="adminFingerprint()">👆 Admin Passkey Login</button>
 <a class="admin-link" href="#" onclick="adminLogin()">Admin Login with Code (Backup)</a>
+<a class="admin-link" href="#" onclick="resetPasskey()">🔄 Reset Passkey - Tap if passkey says not available</a>
 <p id="premiumMsg" style="color:#1ed760;font-size:13px;margin-top:8px"></p>
 </div>
-
 <div class="search">🔍 <input id="search" placeholder="Search songs, artists..." oninput="filterSongs()"></div>
 <div class="section">Made For You</div>
 <div class="grid">
@@ -71,7 +69,7 @@ const songs=[
 {title:"My First Song",artist:"Bravin",img:"https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400",src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"},
 {title:"Nairobi Nights",artist:"Bravin ft. DJ",img:"https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400",src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"},
 {title:"Amapiano Love",artist:"Bravin",img:"https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400",src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"},
-{title:"Sunday Praise",artist:"Bravin Choir",img:"https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=400",src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"},
+{title:"Sunday Praise",artist:"Bravin Choir",img:"https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=400",src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"},
 {title:"Migori Anthem",artist:"Bravin",img:"https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400",src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"},
 ];
 let current=0;const audio=document.getElementById('audio');
@@ -80,37 +78,27 @@ function playSong(i){current=i;let s=songs[i];document.getElementById('pImg').sr
 function togglePlay(){if(audio.paused){audio.play();document.getElementById('mainPlay').innerText='⏸';}else{audio.pause();document.getElementById('mainPlay').innerText='▶';}}
 function updateProgress(){if(audio.duration) document.getElementById('progress').value=(audio.currentTime/audio.duration)*100;}
 function filterSongs(){let q=document.getElementById('search').value.toLowerCase();render(songs.filter(s=>s.title.toLowerCase().includes(q)||s.artist.toLowerCase().includes(q)));}
-function goPremium(){
-let start=localStorage.getItem('vibra_trial');
-if(!start){localStorage.setItem('vibra_trial',Date.now());document.getElementById('premiumMsg').innerText='✅ Your 1 Month FREE trial started! Enjoy Premium. After 1 month, pay 50 KSh via M-Pesa.';updateStatus();}
-else{document.getElementById('premiumMsg').innerText='You already used FREE month. To continue Premium, pay 50 KSh via M-Pesa to Bravin and WhatsApp your receipt.';}
-}
-function adminLogin(){
-let code=prompt('Enter Admin Code (Backup):');
-if(code==='BRAVIN123'){localStorage.setItem('vibra_admin','yes');updateStatus();alert('Welcome Admin Bravin 👑 Premium FREE Forever');}
-else{alert('Wrong code. Access denied.');}
-}
+function goPremium(){let start=localStorage.getItem('vibra_trial');if(!start){localStorage.setItem('vibra_trial',Date.now());document.getElementById('premiumMsg').innerText='✅ Your 1 Month FREE trial started!';updateStatus();}else{document.getElementById('premiumMsg').innerText='You already used FREE month. Pay 50 KSh via M-Pesa to continue.';}}
+function adminLogin(){let code=prompt('Enter Admin Code (Backup):');if(code==='BRAVIN123'){localStorage.setItem('vibra_admin','yes');updateStatus();alert('Welcome Admin Bravin 👑');}else{alert('Wrong code.');}}
+function resetPasskey(){localStorage.removeItem('vibra_fingerprint_id');localStorage.removeItem('vibra_passkey_id');localStorage.removeItem('vibra_admin');alert('Passkey Reset Done! Now tap Admin Passkey Login again to register fresh.');location.reload();}
+function bufToB64(buf){let s='';let b=new Uint8Array(buf);for(let i=0;i<b.length;i++) s+=String.fromCharCode(b[i]);return btoa(s);}
+function b64ToBuf(b64){let s=atob(b64);let b=new Uint8Array(s.length);for(let i=0;i<s.length;i++) b[i]=s.charCodeAt(i);return b.buffer;}
 async function adminFingerprint(){
-if(!window.PublicKeyCredential){alert('Fingerprint not supported on this phone/browser. Use Code Backup.');return;}
+if(!window.PublicKeyCredential){alert('Passkey not supported here. Use Code Backup.');return;}
 try{
-let saved=localStorage.getItem('vibra_fingerprint_id');
-if(!saved){
-// FIRST TIME - REGISTER YOUR FINGERPRINT
+let savedId=localStorage.getItem('vibra_passkey_id');
+if(!savedId){
 let challenge=new Uint8Array(32);crypto.getRandomValues(challenge);
-let cred=await navigator.credentials.create({publicKey:{challenge:challenge,rp:{name:"VIBRA",id:location.hostname},user:{id:new Uint8Array(16),name:"Bravin Admin",displayName:"Bravin"},pubKeyCredParams:[{alg:-7,type:"public-key"}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"},timeout:60000,attestation:"none"}});
-if(cred){localStorage.setItem('vibra_fingerprint_id','registered');localStorage.setItem('vibra_admin','yes');updateStatus();alert('✅ Fingerprint Registered! Welcome Admin Bravin 👑 From now, only YOUR finger opens Admin.');}
+let cred=await navigator.credentials.create({publicKey:{challenge:challenge,rp:{name:"VIBRA",id:location.hostname},user:{id:new Uint8Array(16),name:"Bravin Admin",displayName:"Bravin"},pubKeyCredParams:[{alg:-7,type:"public-key"},{alg:-257,type:"public-key"}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",requireResidentKey:true,residentKey:"required"},timeout:60000,attestation:"none"}});
+if(cred){localStorage.setItem('vibra_passkey_id',bufToB64(cred.rawId));localStorage.setItem('vibra_fingerprint_id','registered');localStorage.setItem('vibra_admin','yes');updateStatus();alert('✅ Passkey Registered & Saved! Welcome Admin Bravin 👑 Now close and try login again - it should find it.');}
 }else{
-// NEXT TIMES - CHECK FINGERPRINT
 let challenge=new Uint8Array(32);crypto.getRandomValues(challenge);
-let assertion=await navigator.credentials.get({publicKey:{challenge:challenge,rpId:location.hostname,userVerification:"required",timeout:60000}});
-if(assertion){localStorage.setItem('vibra_admin','yes');updateStatus();alert('Welcome back Admin Bravin 👑 Fingerprint Verified');}
+let assertion=await navigator.credentials.get({publicKey:{challenge:challenge,rpId:location.hostname,allowCredentials:[{id:b64ToBuf(savedId),type:"public-key",transports:["internal"]}],userVerification:"required",timeout:60000}});
+if(assertion){localStorage.setItem('vibra_admin','yes');updateStatus();alert('Welcome back Admin Bravin 👑 Passkey Verified');}
 }
-}catch(e){alert('Fingerprint failed / cancelled. Try again or use Code Backup.');}
+}catch(e){alert('Passkey failed: '+e.message+' - Tap Reset Passkey, then try again in same Chrome browser.');}
 }
-function updateStatus(){
-if(localStorage.getItem('vibra_admin')==='yes'){document.getElementById('statusPill').innerText='👑 ADMIN';document.getElementById('premiumMsg').innerText='Admin Mode: Premium FREE Forever';}
-else if(localStorage.getItem('vibra_trial')){document.getElementById('statusPill').innerText='👑 PREMIUM TRIAL';}
-}
+function updateStatus(){if(localStorage.getItem('vibra_admin')==='yes'){document.getElementById('statusPill').innerText='👑 ADMIN';document.getElementById('premiumMsg').innerText='Admin Mode: Premium FREE Forever';}else if(localStorage.getItem('vibra_trial')){document.getElementById('statusPill').innerText='👑 PREMIUM TRIAL';}}
 updateStatus();render();
 </script>
 </body>
