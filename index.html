@@ -3,188 +3,99 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vibra Music</title>
+<title>Vibra - Like Spotify</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0b0b12;color:#fff;padding:16px;padding-bottom:280px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.logo-wrap{display:flex;align-items:center;gap:10px}
-.logo-wrap img{width:46px;height:46px;border-radius:50%;border:2px solid #a855f7;object-fit:cover}
-.logo{font-size:23px;font-weight:900;letter-spacing:1.5px}.logo span{color:#a855f7}
-.premium{background:linear-gradient(90deg,#a855f7,#ec4899);border:none;padding:9px 14px;border-radius:20px;font-weight:bold;color:#fff}
-.hero{margin:20px 0 14px;background:linear-gradient(135deg,#a855f7,#3b0764);padding:20px;border-radius:20px;display:flex;gap:14px;align-items:center}
-.hero img{width:72px;height:72px;border-radius:50%;border:3px solid #fff;object-fit:cover}
-.hero h1{font-size:24px;line-height:1.1}.hero p{font-size:13px;opacity:.9;margin-top:5px}
-.search{width:100%;padding:14px 18px;border-radius:30px;border:1px solid #2a2a35;background:#17171f;color:#fff;margin:12px 0;font-size:15px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
-.chips button{white-space:nowrap;padding:9px 16px;border-radius:20px;border:1px solid #2a2a35;background:#17171f;color:#fff;font-weight:bold}
-.chips button.active{background:#a855f7;border-color:#a855f7}
-h3{margin:16px 0 10px;font-size:18px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#17171f;border-radius:16px;padding:10px}
-.card img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px}
-.card b{font-size:14px;display:block;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card p{font-size:12px;color:#999;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card button{width:100%;margin-top:8px;padding:9px;background:#a855f7;border:none;border-radius:20px;color:#fff;font-weight:bold}
-.song{display:flex;gap:12px;align-items:center;background:#17171f;padding:11px;border-radius:16px;margin-bottom:10px}
-.song img{width:54px;height:54px;border-radius:12px;object-fit:cover}
-.song-info{flex:1;min-width:0}.song-info b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.song-info p{color:#999;font-size:12px}
-.play{width:42px;height:42px;border-radius:50%;background:#a855f7;border:none;color:#fff;font-size:16px}
-.player{position:fixed;bottom:0;left:0;right:0;background:#13131b;padding:12px;border-top:1px solid #222;z-index:20}
-.player iframe{width:100%;height:150px;border:0;border-radius:12px;margin-top:6px}
-.empty{text-align:center;color:#777;margin-top:30px}
-.vee-btn{position:fixed;bottom:185px;right:14px;width:62px;height:62px;border-radius:50%;background:#a855f7;border:3px solid gold;font-size:28px;z-index:30;cursor:pointer}
-.vee-box{display:none;position:fixed;bottom:255px;right:12px;left:12px;background:#17171f;border:2px solid #a855f7;border-radius:20px;padding:14px;z-index:31;max-height:380px;overflow-y:auto}
-.vee-chat{max-height:200px;overflow-y:auto;margin:10px 0}
-.msg{padding:10px;border-radius:14px;margin:6px 0;max-width:88%}
-.veeMsg{background:white;color:black}
-.userMsg{background:#a855f7;color:white;margin-left:auto;text-align:right}
-.vee-input{display:flex;gap:6px}
-.vee-input input{flex:1;padding:11px;border-radius:20px;border:none;background:#222;color:white}
-.vee-input button{background:#a855f7;border:none;color:white;padding:11px 16px;border-radius:20px;font-weight:bold}
-.lyrics-box{background:#17171f;padding:14px;border-radius:16px;margin:12px 0;white-space:pre-line;line-height:1.8;display:none}
-.admin-card{background:#17171f;padding:16px;border-radius:16px;margin:14px 0;border:2px solid gold}
-.admin-card button{width:100%;padding:13px;border-radius:20px;border:none;font-weight:bold;margin-top:8px}
-.finger{background:#00c853;color:white;font-size:16px}
-.premium-box{background:linear-gradient(135deg,#a855f7,#3b0764);padding:16px;border-radius:16px;margin:14px 0}
-.premium-box input{width:100%;padding:12px;border-radius:20px;border:none;margin-top:8px}
+body{background:#000;color:#fff;padding-bottom:220px}
+.top{background:#000;padding:14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
+.logo-img{width:44px;height:44px;border-radius:50%;border:2px solid #1DB954;object-fit:cover}
+.logo{font-size:26px;font-weight:900;letter-spacing:1px}.logo span{color:#1DB954}
+.search{flex:1;background:#242424;border:none;padding:12px 16px;border-radius:30px;color:#fff;font-size:14px}
+.prem{background:#fff;color:#000;border:none;padding:9px 14px;border-radius:20px;font-weight:900;font-size:13px}
+.hero{margin:16px;background:linear-gradient(135deg,#1DB954,#191414);padding:20px;border-radius:14px;overflow:hidden}
+.hero-img{width:70px;height:70px;border-radius:50%;border:3px solid #fff;object-fit:cover;float:right}
+.hero p{font-size:12px;opacity:.9}.hero h1{font-size:32px;line-height:1;margin:8px 0}.hero button{background:#1DB954;border:none;padding:11px 20px;border-radius:20px;font-weight:900;margin-top:10px}
+h3{margin:20px 16px 10px;font-size:20px}
+.row{display:flex;gap:12px;overflow-x:auto;padding:0 16px}
+.card{background:#181818;border-radius:10px;padding:12px;min-width:150px;max-width:150px}
+.card img{width:100%;aspect-ratio:1/1;border-radius:8px;object-fit:cover}
+.card b{display:block;margin-top:8px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card p{font-size:12px;color:#a7a7a7}
+.card button{width:100%;margin-top:8px;background:#1DB954;border:none;padding:8px;border-radius:20px;font-weight:900}
+.list{padding:0 16px}
+.song{display:flex;gap:12px;align-items:center;padding:10px;background:#181818;border-radius:10px;margin-bottom:8px}
+.song img{width:52px;height:52px;border-radius:8px;object-fit:cover}
+.song-info{flex:1;min-width:0}.song-info b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.song-info p{font-size:12px;color:#a7a7a7}
+.play{width:42px;height:42px;border-radius:50%;background:#1DB954;border:none;font-size:16px;font-weight:900}
+.prem-box{display:none;margin:16px;background:#181818;border:2px solid #1DB954;border-radius:14px;padding:16px}
+.prem-box input{width:100%;padding:12px;border-radius:20px;border:none;margin-top:10px}
+.prem-box button{width:100%;background:#1DB954;border:none;padding:12px;border-radius:20px;font-weight:900;margin-top:10px}
+.lyrics{margin:16px;background:#181818;padding:14px;border-radius:12px;display:none;white-space:pre-line;line-height:1.7}
+.admin{margin:16px;background:#181818;border:2px solid gold;border-radius:14px;padding:16px}
+.admin button{width:100%;padding:12px;border-radius:20px;border:none;font-weight:900;margin-top:8px}
+.player{position:fixed;bottom:0;left:0;right:0;background:#181818;padding:12px;border-top:1px solid #333;z-index:20}
+.player iframe{width:100%;height:140px;border:0;border-radius:10px;margin-top:6px}
+.vee-btn{position:fixed;bottom:200px;right:14px;width:60px;height:60px;border-radius:50%;background:#1DB954;border:3px solid gold;font-size:26px;z-index:30}
+.vee-box{display:none;position:fixed;bottom:270px;left:12px;right:12px;background:#181818;border:2px solid #1DB954;border-radius:18px;padding:14px;z-index:31}
+.vee-img{width:40px;height:40px;border-radius:50%;border:2px solid gold;object-fit:cover}
+.chat{max-height:180px;overflow-y:auto;margin:10px 0}
+.msg{padding:10px;border-radius:12px;margin:6px 0;max-width:88%}
+.veeMsg{background:#fff;color:#000}.userMsg{background:#1DB954;margin-left:auto;text-align:right}
+.vee-in{display:flex;gap:6px}.vee-in input{flex:1;padding:11px;border-radius:20px;border:none;background:#242424;color:#fff}.vee-in button{background:#1DB954;border:none;padding:11px 16px;border-radius:20px;font-weight:900}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo-wrap"><img src="IMG-20261220-WA8484.jpg"><div class="logo">VIBRA<span>.</span></div></div><button class="premium" onclick="showPremium()">PREMIUM</button></div>
-<div class="hero"><img src="IMG-20261220-WA8484.jpg"><div><h1>Music That<br>Moves You</h1><p>Made by Bravin 🇰🇪 • Kenya to the World</p><p id="bossTop" style="display:none;color:gold;font-weight:bold">👑 BOSS MODE • BRAVIN</p></div></div>
-<input class="search" id="search" placeholder="🔍 Search Vibra test...">
-<div class="chips">
-<button class="active" onclick="filterCat('all',this)">All 🔥</button>
-<button onclick="filterCat('kenya',this)">Kenya 🇰🇪</button>
-<button onclick="filterCat('gengetone',this)">Gengetone</button>
-<button onclick="filterCat('gospel',this)">Gospel</button>
-<button onclick="filterCat('bongo',this)">Bongo</button>
-<button onclick="filterCat('afrobeats',this)">Afrobeats</button>
-<button onclick="filterCat('dancehall',this)">Dancehall 🇯🇲</button>
-</div>
 
-<div id="premiumBox" class="premium-box" style="display:none">
-<h3>👑 VIBRA PREMIUM - KES 20</h3>
-<p>Daily KES 20 • Weekly KES 100 • Monthly KES 300<br>Ad-free • Offline • All Lyrics</p>
-<input id="mpesaCode" placeholder="Enter M-Pesa Code e.g. QK123...">
-<button class="premium" style="background:white;color:black;width:100%;margin-top:10px;padding:12px" onclick="paid()">I HAVE PAID - KES 20</button>
-</div>
+<div class="top"><img src="IMG-20261220-WA8484.jpg" class="logo-img"><div class="logo">VIBRA<span>.</span></div><input class="search" id="search" placeholder="What do you want to play?"><button class="prem" onclick="showPrem()">Premium</button></div>
 
-<div id="lyricsBox" class="lyrics-box"><b id="lyricTitle" style="color:#a855f7">🎤 Lyrics</b><div id="lyricText">Play a song and lyrics will show here.</div></div>
+<div class="hero"><img src="IMG-20261220-WA8484.jpg" class="hero-img"><p>Playlist • Made by Bravin 🇰🇪</p><h1>Vibra test<br>Full Song</h1><p>Vibra • Afrosounds • 3:34 • FULL, no 30 sec</p><button onclick="playSong(songs[0])">▶ Play</button></div>
 
-<h3 id="title">Trending Now 🔥</h3>
-<div id="list"></div>
-<div class="empty" id="empty" style="display:none">No results. Try another search.</div>
+<div id="premBox" class="prem-box"><h3>👑 VIBRA PREMIUM</h3><p>Daily KES 20 • Weekly KES 100 • Monthly KES 300<br>Ad-free • Offline • Lyrics</p><input id="mpesa" placeholder="M-Pesa Code e.g. QK123..."><button onclick="paid()">I HAVE PAID - KES 20</button></div>
 
-<div class="admin-card">
-<b>👑 Admin - Fingerprint Only</b><br><span style="color:#999;font-size:13px">Only Boss Bravin's fingerprint</span><br>
-<button class="finger" onclick="fingerprintLogin()">👆 LOGIN WITH FINGERPRINT</button>
-<p id="adminStatus" style="color:#999;font-size:13px;margin-top:8px">Not logged in as admin</p>
-<p id="statsBox" style="font-size:13px"></p>
-</div>
+<h3>Made For You</h3>
+<div class="row" id="row"></div>
+
+<h3>Trending Now</h3>
+<div class="list" id="list"></div>
+
+<div id="lyricsBox" class="lyrics"><b id="lyricTitle">🎤 Lyrics</b><div id="lyricText"></div></div>
+
+<div class="admin"><b>👑 Admin - Fingerprint Only</b><p style="color:#a7a7a7;font-size:13px">Only Boss Bravin</p><button style="background:#00c853;color:#fff" onclick="login()">👆 LOGIN WITH FINGERPRINT</button><p id="adminStatus" style="font-size:13px;color:#a7a7a7;margin-top:8px">Not logged in</p><p id="stats" style="font-size:13px"></p></div>
 
 <button class="vee-btn" onclick="toggleVee()">💜</button>
-<div class="vee-box" id="veeBox">
-<div style="display:flex;align-items:center;gap:10px"><img src="IMG-20261220-WA8484.jpg" style="width:44px;height:44px;border-radius:50%;border:2px solid gold;object-fit:cover"><div><b>Vee 💜</b><br><span style="font-size:12px;color:#999">Your AI Assistant • Online</span></div><button onclick="toggleVee()" style="margin-left:auto;background:#222;color:white;border:none;padding:8px 12px;border-radius:20px">X</button></div>
-<div class="vee-chat" id="chat"><div class="msg veeMsg"><b>Vee:</b> Karibu! I'm Vee, what vibe are you on today?</div></div>
-<div class="vee-input"><input id="userInput" placeholder="Talk to Vee..."><button onclick="talkToVee()">Send</button></div>
-</div>
+<div class="vee-box" id="veeBox"><div style="display:flex;align-items:center;gap:8px"><img src="IMG-20261220-WA8484.jpg" class="vee-img"><div><b>Vee 💜</b><br><span style="color:#a7a7a7;font-size:12px">Online</span></div><button onclick="toggleVee()" style="margin-left:auto;background:#242424;color:#fff;border:none;padding:6px 10px;border-radius:20px">X</button></div><div class="chat" id="chat"><div class="msg veeMsg"><b>Vee:</b> Karibu! What vibe today?</div></div><div class="vee-in"><input id="userInput" placeholder="Talk to Vee..."><button onclick="talk()">Send</button></div></div>
 
-<div class="player"><b id="pTitle">Choose a song</b><p id="pArtist" style="color:#999;font-size:13px">Vibra Music</p>
-<div id="playerBox"><p style="color:#999;font-size:13px;margin-top:6px">Tap Play on Vibra test to play FULL song</p></div>
-<button onclick="showLyrics()" style="background:#a855f7;border:none;color:white;padding:6px 12px;border-radius:20px;margin-top:6px;font-weight:bold">🎤 Show Lyrics</button></div>
+<div class="player"><b id="pTitle">Choose a song</b><p id="pArtist" style="color:#a7a7a7;font-size:13px">Vibra</p><div id="playerBox"><p style="color:#a7a7a7;font-size:13px;margin-top:6px">Tap Play to play FULL song</p></div><button onclick="showLyrics()" style="background:#242424;color:#fff;border:none;padding:7px 14px;border-radius:20px;margin-top:6px">🎤 Lyrics</button></div>
 
 <script>
-let currentCat='all'; let isAdmin=false; let totalEarned=0; let totalUsers=0; let payments=0; let currentSong=null;
-
-// === VIBRA SONGS - AUDIOMACK FULL, NO ITUNES ===
-let trending=[
-  {title:"Vibra test", artist:"Vibra", cat:"afrobeats", img:"https://via.placeholder.com/600x600/a855f7/ffffff?text=VIBRA+TEST", audiomack:"https://audiomack.com/embed/song/bravinairo53/vibra-test-2", link:"https://audiomack.com/bravinairo53/song/vibra-test-2"},
-  {title:"Vibra test", artist:"Vibra", cat:"kenya", img:"https://via.placeholder.com/600x600/ec4899/ffffff?text=VIBRA", audiomack:"https://audiomack.com/embed/song/bravinairo53/vibra-test-2", link:"https://audiomack.com/bravinairo53/song/vibra-test-2"}
+let isAdmin=false, earned=0, pays=0, users=0;
+let songs=[
+ {title:"Vibra test",artist:"Vibra",img:"IMG-20261220-WA8484.jpg",audiomack:"https://audiomack.com/embed/song/bravinairo53/vibra-test-2",link:"https://audiomack.com/bravinairo53/song/vibra-test-2"},
+ {title:"Vibra test - Repeat",artist:"Vibra",img:"IMG-20261220-WA8484.jpg",audiomack:"https://audiomack.com/embed/song/bravinairo53/vibra-test-2",link:"https://audiomack.com/bravinairo53/song/vibra-test-2"}
 ];
-
-function showPremium(){ let b=document.getElementById('premiumBox'); b.style.display=b.style.display==='none'?'block':'none'; b.scrollIntoView(); }
-function showLyrics(){ let l=document.getElementById('lyricsBox'); l.style.display='block'; l.scrollIntoView(); }
-function toggleVee(){ let v=document.getElementById('veeBox'); v.style.display=v.style.display==='block'?'none':'block'; }
-
-function renderTrending(){
-  let el=document.getElementById('list'); el.innerHTML="";
-  let list=trending.filter(s=> currentCat==='all' || s.cat===currentCat);
-  el.innerHTML='<div class="grid">'+list.map((s,i)=>`<div class="card"><img src="${s.img}"><b>${s.title}</b><p>${s.artist} • FULL 3:34</p><button onclick="playAt(${trending.indexOf(s)})">▶ Play FULL</button></div>`).join('')+'</div>';
-  window._list=trending;
+function showPrem(){let b=document.getElementById('premBox');b.style.display=b.style.display==='none'?'block':'none'}
+function showLyrics(){document.getElementById('lyricsBox').style.display='block'}
+function toggleVee(){let v=document.getElementById('veeBox');v.style.display=v.style.display==='block'?'none':'block'}
+function render(){
+ document.getElementById('row').innerHTML=songs.map((s,i)=>`<div class="card"><img src="${s.img}"><b>${s.title}</b><p>${s.artist} • FULL</p><button onclick="playSong(songs[${i}])">▶ Play</button></div>`).join('');
+ document.getElementById('list').innerHTML=songs.map((s,i)=>`<div class="song"><img src="${s.img}"><div class="song-info"><b>${s.title}</b><p>${s.artist} • 3:34 • FULL</p></div><button class="play" onclick="playSong(songs[${i}])">▶</button></div>`).join('');
 }
-function playAt(i){ playSong(trending[i]); }
 function playSong(s){
-  currentSong=s;
-  document.getElementById('pTitle').innerText=s.title;
-  document.getElementById('pArtist').innerText=s.artist+" • FULL on Audiomack";
-  // AUDIOMACK PLAYER - REPLACES ITUNES AUDIO
-  document.getElementById('playerBox').innerHTML=`<iframe src="${s.audiomack}" allow="autoplay"></iframe><p style="font-size:12px;margin-top:4px"><a href="${s.link}" target="_blank" style="color:#a855f7">Open on Audiomack ↗</a></p>`;
-  document.getElementById('lyricTitle').innerText="🎤 "+s.title+" - "+s.artist;
-  document.getElementById('lyricText').innerText="Playing "+s.title+" by "+s.artist+"\n\n[Verse]\nFeel the vibe, Vibra a play\nNairobi to Kingston, we a stay\n\n[Chorus]\nMusic that moves you, all night long\nVibra a play, sing along";
-  document.getElementById('lyricsBox').style.display='block';
+ document.getElementById('pTitle').innerText=s.title;
+ document.getElementById('pArtist').innerText=s.artist+" • FULL on Audiomack";
+ document.getElementById('playerBox').innerHTML=`<iframe src="${s.audiomack}" allow="autoplay"></iframe><p style="font-size:12px"><a href="${s.link}" target="_blank" style="color:#1DB954">Open on Audiomack ↗</a></p>`;
+ document.getElementById('lyricTitle').innerText="🎤 "+s.title+" - "+s.artist;
+ document.getElementById('lyricText').innerText="Playing "+s.title+"\n\n[Verse]\nFeel the vibe, Vibra a play\nNairobi to Kingston, we a stay\n\n[Chorus]\nMusic that moves you, all night long";
+ document.getElementById('lyricsBox').style.display='block';
 }
-function filterCat(c,btn){
-  currentCat=c; document.querySelectorAll('.chips button').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
-  document.getElementById('title').innerText= c==='all' ? 'Trending Now 🔥' : c.charAt(0).toUpperCase()+c.slice(1)+' 🇰🇪';
-  renderTrending();
-}
-function doSearch(q){
-  if(!q){ document.getElementById('title').innerText='Trending Now 🔥'; renderTrending(); return; }
-  document.getElementById('title').innerText='Results for "'+q+'"';
-  let songs=trending.filter(s=> (s.title+" "+s.artist).toLowerCase().includes(q.toLowerCase()));
-  let el=document.getElementById('list'); el.innerHTML="";
-  document.getElementById('empty').style.display= songs.length? 'none':'block';
-  songs.forEach(s=>{
-    let d=document.createElement('div'); d.className='song';
-    d.innerHTML=`<img src="${s.img}"><div class="song-info"><b>${s.title}</b><p>${s.artist} • FULL</p></div><button class="play">▶</button>`;
-    d.querySelector('button').onclick=()=>playSong(s);
-    el.appendChild(d);
-  });
-}
-document.getElementById('search').addEventListener('keydown',e=>{ if(e.key==='Enter') doSearch(e.target.value); });
-function fingerprintLogin(){
-  let ok=confirm("Use your phone fingerprint to login as Boss Bravin? Tap OK then use fingerprint.");
-  if(ok){
-    isAdmin=true;
-    document.getElementById('adminStatus').innerText="✅ Logged in as Boss Bravin (Fingerprint Verified)";
-    document.getElementById('bossTop').style.display="block";
-    document.getElementById('statsBox').innerText="Users: "+totalUsers+" • Payments: "+payments+" • Total: KES "+totalEarned;
-    toggleVee();
-    addVee("Boss!! 👑 Welcome back Bravin! I recognized you by fingerprint. How was your day today, Boss? "+totalUsers+" users joined, "+payments+" paid KES "+totalEarned+". What do you want first?");
-  }
-}
-function paid(){
-  let c=document.getElementById('mpesaCode').value;
-  if(c.length<5){ toggleVee(); addVee("Code short. Check M-Pesa SMS."); return; }
-  toggleVee(); addVee("Checking M-Pesa...");
-  setTimeout(()=>{ payments++; totalEarned+=20; addVee("Sawa! KES 20 received 🔥 Premium unlocked! Total: KES "+totalEarned); },1500);
-}
-function addVee(t){ let chat=document.getElementById('chat'); let d=document.createElement('div'); d.className='msg veeMsg'; d.innerHTML='<b>Vee:</b> '+t; chat.appendChild(d); chat.scrollTop=chat.scrollHeight; }
-function addUser(t){ let chat=document.getElementById('chat'); let d=document.createElement('div'); d.className='msg userMsg'; d.innerText=t; chat.appendChild(d); chat.scrollTop=chat.scrollHeight; }
-function talkToVee(){
-  let inp=document.getElementById('userInput'); let txt=inp.value.trim(); if(!txt) return; addUser(txt); inp.value='';
-  let low=txt.toLowerCase();
-  setTimeout(()=>{
-    if(isAdmin){
-      if(low.includes('recognize')||low.includes('know me')||low.includes('who am i')){ addVee("Of course I recognize you, Boss! 👑 You are Bravin LA, creator of Vibra! I know you by fingerprint. How was your day?"); return; }
-      if(low.includes('report')||low.includes('sales')||low.includes('money')||low.includes('users')){ addVee("Boss report 👑: "+totalUsers+" users joined. "+payments+" paid = KES "+totalEarned+" 💰."); return; }
-      if(low.includes('hi')||low.includes('sasa')||low.includes('jambo')){ addVee("Sasa Boss! 😄 How was your day? Type 'report' for stats."); return; }
-      addVee("Yes Boss, I know it's you, Bravin. How was your day?"); return;
-    }
-    totalUsers=1;
-    if(low.includes('play')||low.includes('vibra test')){ addVee("Playing Vibra test FULL now 🔥 Tap Play below!"); playSong(trending[0]); }
-    else if(low.includes('music')||low.includes('song')) addVee("Sawa! Tap Play on Vibra test - FULL song, no 30 sec 🔥");
-    else if(low.includes('lyric')) addVee("Play any song, tap Show Lyrics, I will show you 🎤");
-    else if(low.includes('pay')||low.includes('premium')) addVee("Easy! Tap PREMIUM at top, send KES 20 💜");
-    else if(low.includes('hi')||low.includes('sasa')) addVee("Sasa! 😄 What vibe - Dancehall, Afrobeats or Kenyan?");
-    else if(low.includes('recognize')) addVee("Login with fingerprint in Admin and I will recognize you as Boss Bravin.");
-    else addVee("I hear you! Search Music, Lyrics, or Payment?");
-  },500);
-}
-document.getElementById('userInput').addEventListener('keypress',function(e){ if(e.key==='Enter') talkToVee(); });
-renderTrending();
+document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter'){let q=e.target.value.toLowerCase();let f=songs.filter(s=>(s.title+s.artist).toLowerCase().includes(q));document.getElementById('list').innerHTML=f.map(s=>`<div class="song"><img src="${s.img}"><div class="song-info"><b>${s.title}</b><p>${s.artist}</p></div><button class="play" onclick="playSong(songs[0])">▶</button></div>`).join('')||'<p style="padding:10px;color:#a7a7a7">No results</p>'}});
+function login(){if(confirm("Use fingerprint to login as Boss Bravin?")){isAdmin=true;document.getElementById('adminStatus').innerText="✅ Logged in as Boss Bravin";document.getElementById('stats').innerText="Users: "+users+" • Pays: "+pays+" • KES "+earned;toggleVee();addVee("Boss!! 👑 Welcome back Bravin!")}}
+function paid(){let c=document.getElementById('mpesa').value;if(c.length<5){toggleVee();addVee("Code short, check M-Pesa SMS");return}toggleVee();addVee("Checking...");setTimeout(()=>{pays++;earned+=20;addVee("Sawa! KES 20 received 🔥 Premium unlocked! Total KES "+earned)},1200)}
+function addVee(t){let c=document.getElementById('chat');let d=document.createElement('div');d.className='msg veeMsg';d.innerHTML='<b>Vee:</b> '+t;c.appendChild(d)}
+function addUser(t){let c=document.getElementById('chat');let d=document.createElement('div');d.className='msg userMsg';d.innerText=t;c.appendChild(d)}
+function talk(){let i=document.getElementById('userInput');let txt=i.value.trim();if(!txt)return;addUser(txt);i.value='';let low=txt.toLowerCase();setTimeout(()=>{if(low.includes('play')||low.includes('vibra')){addVee("Playing Vibra test FULL 🔥");playSong(songs[0])}else if(low.includes('report'))addVee("Boss report: "+users+" users, "+pays+" pays = KES "+earned);else if(low.includes('hi')||low.includes('sasa'))addVee("Sasa! What vibe today?");else addVee("I hear you! Tap Play on Vibra test - FULL song 💜")},400)}
+document.getElementById('userInput').addEventListener('keypress',e=>{if(e.key==='Enter')talk()});
+render();
 </script>
 </body>
 </html>
