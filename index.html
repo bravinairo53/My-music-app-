@@ -6,56 +6,58 @@
 <title>Vibra Music</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0a0a0f;color:white;padding:16px}
+body{background:#0a0a0f;color:#fff;padding:16px;padding-bottom:220px}
 .top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:26px;font-weight:900;letter-spacing:2px}
-.logo span{color:#a855f7}
-.premium{background:#a855f7;color:white;border:none;padding:8px 14px;border-radius:20px;font-weight:bold}
-.hero{margin:18px 0}
-.hero h1{font-size:28px}
-.hero h1 span{color:#a855f7}
-.hero p{color:#aaa;margin-top:6px}
-.search{width:100%;padding:12px;border-radius:25px;border:1px solid #333;background:#1a1a22;color:white;margin:10px 0}
-.song{display:flex;gap:12px;align-items:center;background:#15151d;padding:10px;border-radius:12px;margin-bottom:10px}
-.song-info{flex:1}
-.song-info b{font-size:15px}
-.song-info p{color:#aaa;font-size:13px}
-.play{width:42px;height:42px;border-radius:50%;background:#a855f7;border:none;color:white;font-size:18px}
-.player{position:fixed;bottom:0;left:0;right:0;background:#15151d;padding:12px}
-.player-info{flex:1}
+.logo{font-size:26px;font-weight:900;letter-spacing:2px}.logo span{color:#a855f7}
+.premium{background:#a855f7;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:bold}
+.hero{margin:18px 0}.hero h1{font-size:28px}.hero h1 span{color:#a855f7}.hero p{color:#aaa;margin-top:6px}
+.search{width:100%;padding:12px;border-radius:25px;border:1px solid #333;background:#1a1a22;color:#fff;margin:10px 0}
+.row{display:flex;gap:8px}.row button{flex:1;padding:11px;border-radius:25px;border:none;font-weight:bold;cursor:pointer}
+.add{background:#a855f7;color:#fff}.yt{background:#ff0000;color:#fff}
+.song{background:#15151d;padding:12px;border-radius:14px;margin-bottom:12px}
+.song-top{display:flex;gap:12px;align-items:center}
+.song img{width:52px;height:52px;border-radius:8px;object-fit:cover;background:#333}
+.song-info{flex:1}.song-info b{font-size:15px}.song-info p{color:#aaa;font-size:13px}
+.btns{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.btns button{padding:8px 12px;border-radius:20px;border:none;font-size:13px;font-weight:bold;cursor:pointer}
+.playB{background:#a855f7;color:#fff}.dl{background:#22c55e;color:#fff}.lyr{background:#fff;color:#000}.vid{background:#ff0000;color:#fff}
+.player{position:fixed;bottom:0;left:0;right:0;background:#15151d;padding:12px;border-top:1px solid #333}
 audio{width:100%;margin-top:6px}
+#ytPlayer{width:100%;height:190px;border:none;border-radius:12px;display:none;margin-top:8px}
+#lyricsBox{display:none;background:#1a1a22;padding:14px;border-radius:14px;margin-top:12px;white-space:pre-wrap;max-height:300px;overflow:auto;font-size:14px;line-height:1.6}
+#addBox{display:none;background:#1a1a22;padding:14px;border-radius:14px;margin:10px 0}
+#addBox input{width:100%;padding:10px;border-radius:10px;border:1px solid #333;background:#0a0a0f;color:#fff;margin-bottom:8px}
+#addBox button{width:100%;padding:11px;background:#a855f7;border:none;border-radius:20px;color:#fff;font-weight:bold}
 </style>
 </head>
 <body>
 <div class="top"><div class="logo">VIBRA<span>.</span></div><button class="premium">VIBRA PREMIUM</button></div>
-<div class="hero"><h1>Music That<br><span>Moves You</span></h1><p>Stream. Download. Vibe. Made by Bravin in Kenya</p></div>
-<input class="search" id="search" placeholder="🔍 Search songs, artists...">
-<h3>Trending Now 🔥</h3>
-<div id="list" style="margin-top:12px;padding-bottom:130px"></div>
-<div class="player"><div class="player-info"><b id="pTitle">Choose a song</b><p id="pArtist">Vibra Music</p><audio id="audio" controls><source id="audioSource" src="Squash_-_Lattry__Official_Video_(256k).mp3" type="audio/mpeg"></audio></div></div>
+<div class="hero"><h1>Music That<br><span>Moves You</span></h1><p>Search. Play. Download. Lyrics. Video. Made by Bravin 🇰🇪</p></div>
+<input class="search" id="search" placeholder="🔍 Search any song, artist... then press Enter">
+<div class="row"><button class="add" onclick="toggleAdd()">➕ Add Song</button><button class="yt" onclick="searchYouTube()">▶ Search Video on YouTube</button></div>
+<div id="addBox"><b>Add Song - No Upload!</b><br><br><input id="aTitle" placeholder="Song Title"><input id="aArtist" placeholder="Artist"><input id="aLink" placeholder="YouTube Link (optional)"><button onclick="addSong()">Add To Vibra ✅</button></div>
+<h3 style="margin-top:14px" id="listTitle">Trending Now 🔥</h3>
+<div id="list" style="margin-top:12px"></div>
+<div id="lyricsBox"></div>
+<div class="player"><b id="pTitle">Choose a song</b><p id="pArtist" style="color:#aaa">Vibra Music</p><audio id="audio" controls></audio><iframe id="ytPlayer" allow="autoplay; encrypted-media" allowfullscreen></iframe><br><small id="status">Vibra 3.0 - Everything in one</small></div>
 <script>
-const songs = [
-{title:"Lattry",artist:"Squash",src:"Squash_-_Lattry__Official_Video_(256k).mp3"},
-{title:"Life Changes",artist:"Skeng",src:"Skeng_-_Life Changes_Official_Video_(256k).mp3"},
-]
-const list = document.getElementById('list');
-function render(filter=""){
-  list.innerHTML="";
-  songs.filter(s=>s.title.toLowerCase().includes(filter.toLowerCase())||s.artist.toLowerCase().includes(filter.toLowerCase())).forEach((s)=>{
-    const d=document.createElement('div');
-    d.className='song';
-    d.innerHTML=`<div class="song-info"><b>${s.title}</b><p>${s.artist}</p></div><button class="play">▶</button>`;
-    d.querySelector('button').onclick=()=>{
-      document.getElementById('pTitle').innerText=s.title;
-      document.getElementById('pArtist').innerText=s.artist;
-      const a=document.getElementById('audio');
-      const src=document.getElementById('audioSource');
-      src.src=s.src; a.load(); a.play();
-    };
-    list.appendChild(d);
-  });
-}
-document.getElementById('search').oninput=(e)=>render(e.target.value);
+let mySongs=JSON.parse(localStorage.getItem('vibra_my')||'[]');
+const baseSongs=[
+{title:"Lattry",artist:"Squash",src:"Squash_-_Lattry__Official_Video_(256k).mp3",type:"mp3",img:""},
+{title:"Life Changes",artist:"Skeng",src:"Skeng_-_Life_Changes__Official_Music_Video_(256k).mp3",type:"mp3",img:""},
+];
+let all=[...baseSongs,...mySongs];
+function getYTId(u){ if(!u) return ""; let m=u.match(/(?:v=|youtu\.be\/|shorts\/)([a-zA-Z0-9_-]{11})/); return m?m[1]:""; }
+function toggleAdd(){ let b=document.getElementById('addBox'); b.style.display=b.style.display==='none'?'block':'none'; }
+function addSong(){ let t=document.getElementById('aTitle').value.trim(); let a=document.getElementById('aArtist').value.trim(); let l=document.getElementById('aLink').value.trim(); if(!t){alert('Type title');return;} let ytId=getYTId(l); let s={title:t,artist:a||'Unknown',src:l,type:ytId?'youtube':'custom',ytId:ytId,img:""}; mySongs.push(s); localStorage.setItem('vibra_my',JSON.stringify(mySongs)); all=[...baseSongs,...mySongs]; document.getElementById('aTitle').value="";document.getElementById('aArtist').value="";document.getElementById('aLink').value=""; toggleAdd(); render(); alert('Added ✅ '+t); }
+function playSong(s){ document.getElementById('pTitle').innerText=s.title; document.getElementById('pArtist').innerText=s.artist; let aud=document.getElementById('audio'); let yt=document.getElementById('ytPlayer'); if(s.type==='youtube'&&s.ytId){aud.pause();aud.style.display='none';yt.style.display='block';yt.src='https://www.youtube.com/embed/'+s.ytId+'?autoplay=1';} else { yt.style.display='none'; yt.src=''; aud.style.display='block'; aud.src=s.preview||s.src; aud.play(); } }
+function downloadSong(s){ let url=s.preview||s.src; if(!url){alert('No download for this one');return;} let a=document.createElement('a'); a.href=url; a.download=s.artist+' - '+s.title+'.mp3'; a.target='_blank'; document.body.appendChild(a); a.click(); a.remove(); document.getElementById('status').innerText='Downloading '+s.title+'...'; }
+async function showLyrics(s){ let box=document.getElementById('lyricsBox'); box.style.display='block'; box.innerText='Loading lyrics for '+s.title+'...'; try{ let r=await fetch('https://api.lyrics.ovh/v1/'+encodeURIComponent(s.artist)+'/'+encodeURIComponent(s.title)); let j=await r.json(); if(j.lyrics) box.innerText='🎤 '+s.title+' - '+s.artist+'\n\n'+j.lyrics; else box.innerText='No lyrics found for this song yet. Try another song.'; }catch(e){ box.innerText='Lyrics not available - check internet.'; } box.scrollIntoView({behavior:'smooth'}); }
+function showVideo(s){ let yt=document.getElementById('ytPlayer'); let aud=document.getElementById('audio'); let q=s.artist+' '+s.title+' official video'; if(s.ytId){ aud.pause(); yt.style.display='block'; yt.src='https://www.youtube.com/embed/'+s.ytId+'?autoplay=1'; } else { window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank'); } document.getElementById('pTitle').innerText=s.title+' (Video)'; document.getElementById('pArtist').innerText=s.artist; }
+function render(show){ let el=document.getElementById('list'); el.innerHTML=""; let list=show||all; list.forEach(s=>{ let d=document.createElement('div'); d.className='song'; d.innerHTML=`<div class="song-top"><img src="${s.img||'https://via.placeholder.com/52/aa55ff/ffffff?text=V'}"><div class="song-info"><b>${s.title}</b><p>${s.artist}</p></div></div><div class="btns"><button class="playB">▶ Play</button><button class="dl">⬇ Download</button><button class="lyr">🎤 Lyrics</button><button class="vid">📺 Video</button></div>`; d.querySelector('.playB').onclick=()=>playSong(s); d.querySelector('.dl').onclick=()=>downloadSong(s); d.querySelector('.lyr').onclick=()=>showLyrics(s); d.querySelector('.vid').onclick=()=>showVideo(s); el.appendChild(d); }); if(list.length===0) el.innerHTML="<p style='color:#aaa'>No results. Try Search or Add Song.</p>"; }
+async function doSearch(q){ if(!q){document.getElementById('listTitle').innerText="Trending Now 🔥";render();return;} document.getElementById('listTitle').innerText='Results for "'+q+'" 🌍'; let local=all.filter(s=>s.title.toLowerCase().includes(q.toLowerCase())||s.artist.toLowerCase().includes(q.toLowerCase())); render(local); try{ let r=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&media=music&limit=20'); let j=await r.json(); let net=j.results.map(x=>({title:x.trackName,artist:x.artistName,preview:x.previewUrl,type:"preview",img:x.artworkUrl100})); render([...local,...net]); }catch(e){} }
+document.getElementById('search').addEventListener('keydown',e=>{ if(e.key==='Enter') doSearch(e.target.value); });
+function searchYouTube(){ let q=document.getElementById('search').value.trim(); if(!q){alert('Type a song first');return;} window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q+' official music video'),'_blank'); }
 render();
 </script>
 </body>
