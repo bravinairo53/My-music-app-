@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vibra Music - Premium Pochi</title>
+<title>Vibra Music - Premium STK</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#0b0b12;color:#fff;padding:16px;padding-bottom:260px}
@@ -42,24 +42,27 @@ audio{width:100%;margin-top:6px}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;padding:20px;overflow:auto}
 .modalBox{background:#17171f;border-radius:20px;padding:18px;max-width:420px;margin:20px auto}
 .modalBox h2{margin-bottom:6px}.modalBox p{color:#999;font-size:13px}
-.plan{background:#0b0b12;border:1px solid #2a2a35;border-radius:16px;padding:14px;margin:10px 0}
+.plan{background:#0b0b12;border:1px solid #2a2a35;border-radius:16px;padding:14px;margin:10px 0;cursor:pointer}
+.plan.selected{border:2px solid #a855f7;background:#1a0f2a}
 .plan b{font-size:16px}.plan span{color:#a855f7}.plan p{margin:4px 0}
-.plan button{width:100%;padding:11px;background:#22c55e;border:none;border-radius:20px;color:#fff;font-weight:bold;margin-top:8px;cursor:pointer}
-.plan.popular{border:2px solid #a855f7}
 .close{float:right;background:#333;border:none;color:#fff;padding:6px 10px;border-radius:50%;cursor:pointer}
 input{width:100%;padding:12px;border-radius:12px;border:1px solid #333;background:#0b0b12;color:#fff;margin:8px 0}
-.greenBtn{width:100%;padding:12px;background:#22c55e;border:none;border-radius:20px;color:#fff;font-weight:bold;cursor:pointer}
+.payMethods{display:flex;gap:8px;margin:10px 0}
+.payMethods button{flex:1;padding:12px;border-radius:12px;border:1px solid #333;background:#0b0b12;color:#fff;font-weight:bold;cursor:pointer}
+.payMethods button.selected{background:#22c55e;border-color:#22c55e;color:#fff}
+.payMethods button.selected2{background:#e11d48;border-color:#e11d48;color:#fff}
+.greenBtn{width:100%;padding:13px;background:#22c55e;border:none;border-radius:20px;color:#fff;font-weight:bold;cursor:pointer;font-size:15px}
 .purpleBtn{width:100%;padding:12px;background:#a855f7;border:none;border-radius:20px;color:#fff;font-weight:bold;cursor:pointer;margin-top:8px}
 .note{font-size:12px;color:#999;margin-top:6px;text-align:center}
-.pochiBox{background:#0b0b12;border:1px dashed #22c55e;padding:12px;border-radius:12px;margin:10px 0;text-align:center}
-.pochiBox b{color:#22c55e;font-size:18px}
+.stkBox{background:#0b0b12;border:1px dashed #22c55e;padding:14px;border-radius:12px;margin:10px 0;text-align:center;display:none}
+.stkBox b{color:#22c55e}
 </style>
 </head>
 <body>
 <div class="top"><div class="logo-wrap"><img src="IMG-20261220-WA8484.jpg"><div class="logo">VIBRA<span>.</span></div></div><button class="premium" onclick="openPremium()">PREMIUM</button></div>
 <div class="hero"><img src="IMG-20261220-WA8484.jpg"><div><h1>Music That<br>Moves You</h1><p>Kenya 🇰🇪 • Jamaica 🇯🇲 • Nigeria 🇳🇬 • FULL SONGS</p></div></div>
 <div class="banner"><div><b>🇰🇪 Kenya Dancehall Revival 🔥</b><p>Kapitani • Toxic Lyrikali leading</p></div><button onclick="filterCat('Kapitani Toxic Lyrikali Kenya Dancehall',document.querySelectorAll('.chips button')[1])">▶ Play</button></div>
-<div class="actionRow"><button class="uploadBtn" onclick="openUpload()">⬆️ Upload Your Song</button><button class="premBtn" onclick="openPremium()">💎 Premium - M-Pesa Pochi</button></div>
+<div class="actionRow"><button class="uploadBtn" onclick="openUpload()">⬆️ Upload Your Song</button><button class="premBtn" onclick="openPremium()">💎 Premium - M-Pesa / Airtel</button></div>
 <input class="search" id="search" placeholder="🔍 Search Kapitani, Toxic Lyrikali, Vybz Kartel...">
 <div class="chips">
 <button class="active" onclick="filterCat('all',this)">All 🔥</button>
@@ -75,20 +78,24 @@ input{width:100%;padding:12px;border-radius:12px;border:1px solid #333;backgroun
 
 <div class="modal" id="premModal"><div class="modalBox">
 <button class="close" onclick="closeModals()">X</button>
-<h2>💎 Vibra Premium - Pochi</h2><p>No ads • Full songs • Support Kenyan artists 🇰🇪</p>
+<h2>💎 Vibra Premium</h2><p>Pay inside Vibra • No going to M-Pesa app • STK Push</p>
 
-<div class="plan"><b>Daily Vibes - <span>KES 20</span></b><p>24 hours Premium</p><button onclick="selectPlan('Daily Vibes',20)">Pay KES 20 via Pochi</button></div>
-<div class="plan popular"><b>🔥 Weekly - <span>KES 100</span> • MOST POPULAR</b><p>7 days Premium</p><button onclick="selectPlan('Weekly',100)">Pay KES 100 via Pochi</button></div>
-<div class="plan"><b>Monthly - <span>KES 300</span></b><p>30 days Premium</p><button onclick="selectPlan('Monthly',300)">Pay KES 300 via Pochi</button></div>
+<div class="plan selected" onclick="selectPlan('Daily Vibes',20,this)"><b>Daily Vibes - <span>KES 20</span></b><p>24 hours Premium • Full songs</p></div>
+<div class="plan" onclick="selectPlan('Weekly',100,this)"><b>🔥 Weekly - <span>KES 100</span> • MOST POPULAR</b><p>7 days Premium • Offline</p></div>
+<div class="plan" onclick="selectPlan('Monthly',300,this)"><b>Monthly - <span>KES 300</span></b><p>30 days Premium • Best value</p></div>
 
-<div id="pochiPay" style="display:none">
-<div class="pochiBox">Step 1: Send <b id="payAmount">KES 100</b> to Pochi<br>Number: <b>0714511487</b><br><small>Go to M-Pesa > Pochi > Send Money</small></div>
-<p style="color:#fff">Step 2: Enter your M-Pesa code after sending:</p>
-<input id="mpesaCode" placeholder="M-Pesa Code e.g. QK123ABCDEF">
-<button class="greenBtn" onclick="confirmPochi()">I Have Paid - Unlock Premium ✅</button>
-<p class="note"></p>
+<p style="color:#fff;margin-top:12px">Choose payment:</p>
+<div class="payMethods">
+<button id="mpesaBtn" class="selected" onclick="selectMethod('M-Pesa')">🟢 M-Pesa</button>
+<button id="airtelBtn" onclick="selectMethod('Airtel Money')">🔴 Airtel Money</button>
 </div>
+
+<input id="payPhone" placeholder="Enter phone to pay with e.g. 0712345678">
+<button class="greenBtn" id="payBtn" onclick="paySTK()">Pay KES 20 with M-Pesa 📲</button>
+
+<div class="stkBox" id="stkBox"><b>📲 STK Push Sent!</b><br><span id="stkText">Check your phone...</span><br><small>Enter your PIN in the M-Pesa popup on your phone, NOT in Vibra. Never share your PIN.</small></div>
 <p class="note" id="payStatus"></p>
+<p class="note">Secure payment via Pesapal / Daraja STK Push. Replace demo link with your Pesapal link to go live.</p>
 </div></div>
 
 <div class="modal" id="uploadModal"><div class="modalBox">
@@ -103,16 +110,30 @@ input{width:100%;padding:12px;border-radius:12px;border:1px solid #333;backgroun
 <div class="player"><b id="pTitle">Choose a song</b><p id="pArtist" style="color:#999;font-size:13px">Vibra Music - Full Song</p><audio id="audio" controls style="display:none"></audio><iframe id="ytPlayer" allow="autoplay; encrypted-media" allowfullscreen></iframe><p class="note">Artist uploads = FULL MP3 • Search = FULL via YouTube</p></div>
 
 <script>
-let trending=[]; let selPlan=''; let selPrice=0;
+let trending=[]; let selPlan='Daily Vibes'; let selPrice=20; let selMethod='M-Pesa';
+// 👉 TO GO LIVE: Replace this with your Pesapal payment link after signup
+let PESAPAL_LINK = "https://www.pesapal.com/YOUR-PESAPAL-LINK-HERE";
+
 function openPremium(){ document.getElementById('premModal').style.display='block'; }
 function openUpload(){ document.getElementById('uploadModal').style.display='block'; }
 function closeModals(){ document.getElementById('premModal').style.display='none'; document.getElementById('uploadModal').style.display='none'; }
-function selectPlan(plan,price){ selPlan=plan; selPrice=price; document.getElementById('pochiPay').style.display='block'; document.getElementById('payAmount').innerText='KES '+price; document.getElementById('payStatus').innerText='You chose '+plan+' - KES '+price+'. Send to Pochi 0700 123 456 first, then enter code.'; document.getElementById('pochiPay').scrollIntoView({behavior:'smooth'}); }
-function confirmPochi(){
-  let code=document.getElementById('mpesaCode').value.trim();
-  if(code.length<5){ alert('Enter your M-Pesa code from SMS'); return; }
-  document.getElementById('payStatus').innerText='Checking code '+code+'... Please wait...';
-  setTimeout(()=>{ document.getElementById('payStatus').innerText='✅ Payment received! Welcome to Vibra Premium - '+selPlan+'! Code: '+code; alert('Welcome to Vibra Premium! 🔥 Code: '+code); closeModals(); },2000);
+function selectPlan(plan,price,el){ selPlan=plan; selPrice=price; document.querySelectorAll('.plan').forEach(p=>p.classList.remove('selected')); el.classList.add('selected'); document.getElementById('payBtn').innerText='Pay KES '+price+' with '+selMethod+' 📲'; }
+function selectMethod(m){
+  selMethod=m;
+  document.getElementById('mpesaBtn').className = m==='M-Pesa' ? 'selected' : '';
+  document.getElementById('airtelBtn').className = m==='Airtel Money' ? 'selected2' : '';
+  document.getElementById('payBtn').innerText='Pay KES '+selPrice+' with '+m+' 📲';
+}
+function paySTK(){
+  let phone=document.getElementById('payPhone').value.trim();
+  if(phone.length<10){ alert('Enter phone number to pay with'); return; }
+  // If Pesapal link is set, go to real payment
+  if(PESAPAL_LINK && !PESAPAL_LINK.includes('YOUR-PESAPAL')){ window.open(PESAPAL_LINK,'_blank'); return; }
+  // DEMO STK - shows how real STK will feel
+  document.getElementById('stkBox').style.display='block';
+  document.getElementById('stkText').innerText='STK Push sent to '+phone+' for KES '+selPrice+' ('+selPlan+' via '+selMethod+'). Check your phone now...';
+  document.getElementById('payStatus').innerText='Waiting for PIN on your phone... Do NOT enter PIN in Vibra. Enter it in the '+selMethod+' popup.';
+  setTimeout(()=>{ document.getElementById('payStatus').innerText='✅ Payment successful! Welcome to Vibra Premium - '+selPlan; alert('Welcome to Vibra Premium! 🔥 '+selPlan+' activated'); closeModals(); document.getElementById('stkBox').style.display='none'; },4000);
 }
 function uploadSong(){
   let t=document.getElementById('upTitle').value.trim(); let a=document.getElementById('upArtist').value.trim(); let f=document.getElementById('upFile').files[0];
