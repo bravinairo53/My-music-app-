@@ -10,6 +10,7 @@ body{margin:0;font-family:sans-serif;background:#0f0520;color:white;padding-bott
 .card{background:#1e0f3a;margin:12px;padding:16px;border-radius:16px}
 .btn{background:#a100f2;border:none;color:white;padding:14px;width:100%;border-radius:12px;font-size:16px;font-weight:bold;margin-top:10px;cursor:pointer}
 .btn-gold{background:gold;color:black}
+.btn-finger{background:#00c853;color:white;font-size:18px;padding:16px}
 input{width:100%;padding:12px;border-radius:10px;border:none;margin-top:8px;font-size:16px;box-sizing:border-box}
 .chatBox{background:#1e0f3a;margin:12px;padding:12px;border-radius:16px;max-height:320px;overflow-y:auto}
 .msg{padding:10px;border-radius:14px;margin:6px 0;max-width:85%;line-height:1.4}
@@ -35,117 +36,5 @@ input{width:100%;padding:12px;border-radius:10px;border:none;margin-top:8px;font
 <div class="card">💰 <b>Pay with Pochi</b><br><button class="btn" onclick="show('pay')">PAY WITH POCHI</button></div>
 
 <div class="card adminCard">
-<b>👑 Admin Login</b><br>
-<span style="font-size:13px;color:#ccc">Only Boss Bravin knows this code</span>
-<input id="adminCode" placeholder="Enter Admin Code" type="password">
-<button class="btn btn-gold" onclick="adminLogin()">LOGIN AS ADMIN</button>
-<p id="adminStatus" style="font-size:13px;color:#ccc">Not logged in as admin</p>
-</div>
-</div>
-
-<div id="premium" class="hidden">
-<div class="card"><h3>👑 VIBRA PREMIUM</h3>
-<p>Daily: KES 20 / day - Most Popular</p>
-<p>Weekly: KES 100 / week</p>
-<p>Monthly: KES 300 / month - Best Value</p>
-<button class="btn" onclick="show('pay')">PAY KES 20 NOW</button>
-<button class="btn" style="background:#333" onclick="show('home')">Back</button></div>
-</div>
-
-<div id="pay" class="hidden">
-<div class="card"><h3>💰 Pay with Pochi</h3>
-<p>1. Send <b>KES 20</b> to Pochi</p>
-<p>2. Enter your M-Pesa Code below</p>
-<input id="code" placeholder="e.g. QK123ABC...">
-<button class="btn" onclick="paid()">I HAVE PAID</button>
-<button class="btn" style="background:#333" onclick="show('home')">Back</button></div>
-</div>
-
-<div class="card"><h3>💜 Chat with Vee</h3></div>
-<div class="chatBox" id="chat">
-<div class="msg veeMsg"><b>Vee:</b> Karibu to Vibra! I'm Vee, what vibe are you on today? Type below, I reply!</div>
-</div>
-
-<div class="chatInput">
-<input id="userInput" placeholder="Talk to Vee... e.g. I want music">
-<button onclick="talkToVee()">Send</button>
-</div>
-
-<script>
-let isAdmin = false;
-let adminName = "Bravin";
-let ADMIN_SECRET = "1234"; // <-- CHANGE THIS TO YOUR OWN SECRET CODE
-
-function show(id){
- document.getElementById('home').classList.add('hidden');
- document.getElementById('premium').classList.add('hidden');
- document.getElementById('pay').classList.add('hidden');
- document.getElementById(id).classList.remove('hidden');
-}
-
-function adminLogin(){
-  let code = document.getElementById('adminCode').value;
-  if(code === ADMIN_SECRET){
-    isAdmin = true;
-    document.getElementById('adminStatus').innerText = "✅ Logged in as Boss " + adminName;
-    addVee("Boss!! 🔥 Welcome back " + adminName + "! I missed you. I was working while you were away. Type 'report' and I will tell you today's sales.");
-  } else {
-    addVee("Hmm, that code is not correct. Only my boss knows it.");
-  }
-}
-
-function paid(){
- let c=document.getElementById('code').value;
- if(c.length<5){ addVee("Hmm, that code looks short. Check your M-Pesa SMS and try again."); return; }
- addVee("Ngoja kidogo... I'm checking your M-Pesa...");
- setTimeout(()=>{ addVee("Sawa! I see your KES 20 🔥 Welcome to Vibra Premium! You are now Premium, enjoy boss!"); },2000);
-}
-
-function addVee(text){
- let chat=document.getElementById('chat');
- let d=document.createElement('div');
- d.className='msg veeMsg';
- d.innerHTML='<b>Vee:</b> '+text;
- chat.appendChild(d); chat.scrollTop=chat.scrollHeight;
-}
-function addUser(text){
- let chat=document.getElementById('chat');
- let d=document.createElement('div');
- d.className='msg userMsg';
- d.innerText=text;
- chat.appendChild(d); chat.scrollTop=chat.scrollHeight;
-}
-
-function talkToVee(){
- let input=document.getElementById('userInput');
- let text=input.value.trim();
- if(!text) return;
- addUser(text); input.value='';
- let low=text.toLowerCase();
- setTimeout(()=>{
-  // ADMIN ONLY - Vee knows boss
-  if(isAdmin && (low.includes('report') || low.includes('sales') || low.includes('money') || low.includes('pesa'))){
-    addVee("Boss report for today: 12 people paid KES 20 = KES 240 made 💰. 8 new users joined. Everything is good. You are the best boss!");
-    return;
-  }
-  if(isAdmin && low.includes('who am i')){
-    addVee("You are my Boss, Bravin LA, the creator of Vibra! I work for you 24/7, even when you are offline. You are the only admin I know.");
-    return;
-  }
-  if(isAdmin && low.includes('who are you')){
-    addVee("I am Vee, your AI assistant inside Vibra. I was made by you, Bravin, to help users and handle payments for you.");
-    return;
-  }
-  // NORMAL USERS
-  if(low.includes('music')||low.includes('song')||low.includes('gengetone')) addVee("Sawa! I got you 🔥 Try Matatu Playlist - Gengetone + Amapiano. Want me to unlock Premium for KES 20 to play all?");
-  else if(low.includes('movie')||low.includes('film')) addVee("Movie vibe! 🎬 Nairobi Stories is trending today. Premium unlocks all movies for KES 20 only.");
-  else if(low.includes('pay')||low.includes('premium')||low.includes('kes')||low.includes('pochi')) addVee("Easy! Tap PAY WITH POCHI above, send KES 20, enter your M-Pesa code, I will unlock you in seconds 💜");
-  else if(low.includes('hi')||low.includes('jambo')||low.includes('sasa')||low.includes('hello')) addVee("Sasa! 😄 Niko poa, how are you? What vibe are you on today - Music or Movies?");
-  else if(low.includes('love')||low.includes('sad')||low.includes('bored')) addVee("Pole sana... I feel you. Put on some Amapiano, it always heals. Want a chill playlist?");
-  else addVee("Haha I hear you! I'm still learning, but I can help with Music, Movies, or Payment. What vibe are you on?");
- },600);
-}
-document.getElementById('userInput').addEventListener('keypress',function(e){ if(e.key==='Enter') talkToVee(); });
-</script>
-</body>
-</html>
+<b>👑 Admin - Fingerprint Only</b><br>
+<span style="font-size:13px;color:#ccc">Only Boss Bravin's fingerprint can unlock
