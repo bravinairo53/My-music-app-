@@ -36,8 +36,8 @@ audio{width:100%;margin-top:6px}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo-wrap"><img src="logo.png"><div class="logo">VIBRA<span>.</span></div></div><button class="premium">PREMIUM</button></div>
-<div class="hero"><img src="logo.png"><div><h1>Music That<br>Moves You</h1><p>Made by Bravin 🇰🇪 • Kenya to the World</p></div></div>
+<div class="top"><div class="logo-wrap"><img src="IMG-20261220-WA8484.jpg"><div class="logo">VIBRA<span>.</span></div></div><button class="premium">PREMIUM</button></div>
+<div class="hero"><img src="IMG-20261220-WA8484.jpg"><div><h1>Music That<br>Moves You</h1><p>Made by Bravin 🇰🇪 • Kenya to the World</p></div></div>
 <input class="search" id="search" placeholder="🔍 Search any song, artist...">
 <div class="chips">
 <button class="active" onclick="filterCat('all',this)">All 🔥</button>
@@ -53,10 +53,7 @@ audio{width:100%;margin-top:6px}
 <div class="player"><b id="pTitle">Choose a song</b><p id="pArtist" style="color:#999;font-size:13px">Vibra Music</p><audio id="audio" controls></audio></div>
 <script>
 let currentCat='all';
-let trending=[
-{title:"Set It",artist:"Bien x Aaradhna",cat:"kenya",img:"https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/0e/1e/1e/0e1e1e.jpg/600x600bb.jpg",preview:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/1a/2b/1a/1a2b1a.mp3"},
-{title:"Anguka Nayo",artist:"Wadagliz",cat:"gengetone",img:"https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/0e/1e/1e/0e1e1e.jpg/600x600bb.jpg",preview:""},
-];
+let trending=[];
 async function loadTrending(){
   try{
     let r=await fetch('https://itunes.apple.com/search?term=Kenya+Gengetone&media=music&limit=12');
@@ -67,19 +64,9 @@ async function loadTrending(){
 }
 function renderTrending(){
   let el=document.getElementById('list'); el.innerHTML="";
-  let list=trending.filter(s=> currentCat==='all' || s.cat===currentCat || currentCat==='kenya');
-  if(currentCat==='all'){
-    el.innerHTML='<div class="grid">'+list.map((s,i)=>`<div class="card"><img src="${s.img}"><b>${s.title}</b><p>${s.artist}</p><button onclick="playAt(${i})">▶ Play</button></div>`).join('')+'</div>';
-    // need global for play
-    window._list=list;
-  } else {
-    list.forEach((s,i)=>{
-      let d=document.createElement('div'); d.className='song';
-      d.innerHTML=`<img src="${s.img}"><div class="song-info"><b>${s.title}</b><p>${s.artist}</p></div><button class="play">▶</button>`;
-      d.querySelector('button').onclick=()=>playSong(s);
-      el.appendChild(d);
-    });
-  }
+  let list=trending;
+  el.innerHTML='<div class="grid">'+list.map((s,i)=>`<div class="card"><img src="${s.img}"><b>${s.title}</b><p>${s.artist}</p><button onclick="playAt(${i})">▶ Play</button></div>`).join('')+'</div>';
+  window._list=list;
 }
 function playAt(i){ playSong(window._list[i]); }
 function playSong(s){
@@ -90,7 +77,8 @@ function playSong(s){
 function filterCat(c,btn){
   currentCat=c; document.querySelectorAll('.chips button').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
   document.getElementById('title').innerText= c==='all' ? 'Trending Now 🔥' : c.charAt(0).toUpperCase()+c.slice(1)+' 🇰🇪';
-  if(c==='all') renderTrending(); else renderTrending();
+  if(c==='all'){ renderTrending(); return; }
+  doSearch(c);
 }
 async function doSearch(q){
   if(!q){ document.getElementById('title').innerText='Trending Now 🔥'; renderTrending(); return; }
@@ -104,4 +92,13 @@ async function doSearch(q){
     songs.forEach(s=>{
       let d=document.createElement('div'); d.className='song';
       d.innerHTML=`<img src="${s.img}"><div class="song-info"><b>${s.title}</b><p>${s.artist}</p></div><button class="play">▶</button>`;
-      d
+      d.querySelector('button').onclick=()=>playSong(s);
+      el.appendChild(d);
+    });
+  }catch(e){}
+}
+document.getElementById('search').addEventListener('keydown',e=>{ if(e.key==='Enter') doSearch(e.target.value); });
+loadTrending();
+</script>
+</body>
+</html>
