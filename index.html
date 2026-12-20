@@ -105,7 +105,7 @@ function showLyrics(){ let l=document.getElementById('lyricsBox'); l.style.displ
 function toggleVee(){ let v=document.getElementById('veeBox'); v.style.display=v.style.display==='block'?'none':'block'; }
 async function loadTrending(){
   try{
-    let r=await fetch('https://itunes.apple.com/search?term=Kenya+Gengetone&media=music&limit=12');
+    let r=await fetch('https://<iframe src="https://audiomack.com/embed/song/bravinairo53/vibra-test-2" width="100%" height="150" frameborder="0" scrolling="no"></iframe>);
     let j=await r.json();
     trending=j.results.map(x=>({title:x.trackName,artist:x.artistName,cat:'kenya',img:x.artworkUrl100.replace('100x100','600x600'),preview:x.previewUrl}));
     renderTrending();
