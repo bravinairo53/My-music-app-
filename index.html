@@ -15,6 +15,9 @@ body{background:#0b0b12;color:#fff;padding:16px;padding-bottom:170px}
 .hero{margin:20px 0 14px;background:linear-gradient(135deg,#a855f7,#3b0764);padding:20px;border-radius:20px;display:flex;gap:14px;align-items:center}
 .hero img{width:72px;height:72px;border-radius:50%;border:3px solid #fff;object-fit:cover}
 .hero h1{font-size:24px;line-height:1.1}.hero p{font-size:13px;opacity:.9;margin-top:5px}
+.banner{background:linear-gradient(90deg,#f59e0b,#ef4444);padding:14px;border-radius:16px;margin:10px 0;display:flex;justify-content:space-between;align-items:center}
+.banner b{font-size:15px}.banner p{font-size:12px;opacity:.9}
+.banner button{background:#fff;border:none;padding:8px 12px;border-radius:20px;font-weight:bold}
 .search{width:100%;padding:14px 18px;border-radius:30px;border:1px solid #2a2a35;background:#17171f;color:#fff;margin:12px 0;font-size:15px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
 .chips button{white-space:nowrap;padding:9px 16px;border-radius:20px;border:1px solid #2a2a35;background:#17171f;color:#fff;font-weight:bold}
@@ -37,34 +40,41 @@ audio{width:100%;margin-top:6px}
 </head>
 <body>
 <div class="top"><div class="logo-wrap"><img src="IMG-20261220-WA8484.jpg"><div class="logo">VIBRA<span>.</span></div></div><button class="premium">PREMIUM</button></div>
-<div class="hero"><img src="IMG-20261220-WA8484.jpg"><div><h1>Music That<br>Moves You</h1><p>Made by Bravin 🇰🇪 • Kenya to the World</p></div></div>
-<input class="search" id="search" placeholder="🔍 Search any song, artist...">
+<div class="hero"><img src="IMG-20261220-WA8484.jpg"><div><h1>Music That<br>Moves You</h1><p>Kenya 🇰🇪 • Jamaica 🇯🇲 • Nigeria 🇳🇬</p></div></div>
+<div class="banner"><div><b>🇰🇪 Kenya Dancehall Revival 🔥</b><p>Kapitani • Toxic Lyrikali leading</p></div><button onclick="filterCat('Kapitani Toxic Lyrikali Kenya Dancehall',document.querySelectorAll('.chips button')[1])">▶ Play</button></div>
+<input class="search" id="search" placeholder="🔍 Search Kapitani, Toxic Lyrikali, Vybz Kartel...">
 <div class="chips">
 <button class="active" onclick="filterCat('all',this)">All 🔥</button>
-<button onclick="filterCat('kenya',this)">Kenya 🇰🇪</button>
-<button onclick="filterCat('gengetone',this)">Gengetone</button>
-<button onclick="filterCat('gospel',this)">Gospel</button>
-<button onclick="filterCat('bongo',this)">Bongo</button>
-<button onclick="filterCat('afrobeats',this)">Afrobeats</button>
+<button onclick="filterCat('Kapitani Toxic Lyrikali Kenya Dancehall',this)">Kenya Dancehall 🇰🇪🔥</button>
+<button onclick="filterCat('Jamaica Dancehall Vybz Kartel',this)">Jamaica 🇯🇲 Dancehall</button>
+<button onclick="filterCat('Nigeria Afrobeats Burna Boy Rema',this)">Nigeria 🇳🇬</button>
+<button onclick="filterCat('Kenya Gengetone',this)">Kenya 🇰🇪</button>
+<button onclick="filterCat('Gospel Kenya',this)">Gospel</button>
+<button onclick="filterCat('Bongo Flava',this)">Bongo</button>
 </div>
 <h3 id="title">Trending Now 🔥</h3>
 <div id="list"></div>
 <div class="empty" id="empty" style="display:none">No results. Try another search.</div>
 <div class="player"><b id="pTitle">Choose a song</b><p id="pArtist" style="color:#999;font-size:13px">Vibra Music</p><audio id="audio" controls></audio></div>
 <script>
-let currentCat='all';
 let trending=[];
 async function loadTrending(){
   try{
-    let r=await fetch('https://itunes.apple.com/search?term=Kenya+Gengetone&media=music&limit=12');
+    let r=await fetch('https://itunes.apple.com/search?term=Kapitani+Toxic+Lyrikali&media=music&limit=12');
     let j=await r.json();
-    trending=j.results.map(x=>({title:x.trackName,artist:x.artistName,cat:'kenya',img:x.artworkUrl100.replace('100x100','600x600'),preview:x.previewUrl}));
-    renderTrending();
-  }catch(e){ renderTrending(); }
+    trending=j.results.map(x=>({title:x.trackName,artist:x.artistName,preview:x.previewUrl,img:x.artworkUrl100.replace('100x100','600x600')}));
+    if(trending.length===0) throw new Error('empty');
+    renderGrid(trending);
+  }catch(e){
+    // fallback to Jamaica Dancehall if Kenya not found
+    let r2=await fetch('https://itunes.apple.com/search?term=Vybz+Kartel+Dancehall&media=music&limit=12');
+    let j2=await r2.json();
+    trending=j2.results.map(x=>({title:x.trackName,artist:x.artistName,preview:x.previewUrl,img:x.artworkUrl100.replace('100x100','600x600')}));
+    renderGrid(trending);
+  }
 }
-function renderTrending(){
+function renderGrid(list){
   let el=document.getElementById('list'); el.innerHTML="";
-  let list=trending;
   el.innerHTML='<div class="grid">'+list.map((s,i)=>`<div class="card"><img src="${s.img}"><b>${s.title}</b><p>${s.artist}</p><button onclick="playAt(${i})">▶ Play</button></div>`).join('')+'</div>';
   window._list=list;
 }
@@ -74,15 +84,14 @@ function playSong(s){
   document.getElementById('pArtist').innerText=s.artist;
   let a=document.getElementById('audio'); a.src=s.preview; a.play();
 }
-function filterCat(c,btn){
-  currentCat=c; document.querySelectorAll('.chips button').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
-  document.getElementById('title').innerText= c==='all' ? 'Trending Now 🔥' : c.charAt(0).toUpperCase()+c.slice(1)+' 🇰🇪';
-  if(c==='all'){ renderTrending(); return; }
-  doSearch(c);
+function filterCat(q,btn){
+  document.querySelectorAll('.chips button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active');
+  if(q==='all'){ document.getElementById('title').innerText='Trending Now 🔥'; loadTrending(); return; }
+  document.getElementById('title').innerText=q+' 🔥';
+  doSearch(q);
 }
 async function doSearch(q){
-  if(!q){ document.getElementById('title').innerText='Trending Now 🔥'; renderTrending(); return; }
-  document.getElementById('title').innerText='Results for "'+q+'"';
+  if(!q){ document.getElementById('title').innerText='Trending Now 🔥'; loadTrending(); return; }
   try{
     let r=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&media=music&limit=20');
     let j=await r.json();
