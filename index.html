@@ -1,73 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vibra Music</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0a0a0f;color:white;padding:16px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:26px;font-weight:900;letter-spacing:2px}
-.logo span{color:#a855f7}
-.premium{background:#a855f7;color:white;border:none;padding:8px 14px;border-radius:20px;font-weight:bold}
-.hero{margin:18px 0}
-.hero h1{font-size:28px}
-.hero h1 span{color:#a855f7}
-.hero p{color:#aaa;margin-top:6px}
-.search{width:100%;padding:12px;border-radius:25px;border:1px solid #333;background:#1a1a22;color:white;margin:10px 0}
-.song{display:flex;gap:12px;align-items:center;background:#15151d;padding:10px;border-radius:12px;margin-bottom:10px}
-.song-info{flex:1}
-.song-info b{font-size:15px}
-.song-info p{color:#aaa;font-size:13px}
-.play{width:42px;height:42px;border-radius:50%;background:#a855f7;border:none;color:white;font-size:18px}
-.player{position:fixed;bottom:0;left:0;right:0;background:#15151d;padding:12px}
-.player-info{flex:1}
-audio{width:100%;margin-top:6px}
-</style>
-</head>
-<body>
-<div class="top"><div class="logo">VIBRA<span>.</span></div><button class="premium">VIBRA PREMIUM</button></div>
-<div class="hero"><h1>Music That<br><span>Moves You</span></h1><p>Stream. Download. Vibe. Made by Bravin in Kenya</p></div>
-<input class="search" id="search" placeholder="🔍 Search songs, artists...">
-<h3>Trending Now 🔥</h3>
-<div id="list" style="margin-top:12px;padding-bottom:130px"></div>
-
-<div class="player">
-<div class="player-info">
-<b id="pTitle">Choose a song</b>
-<p id="pArtist">Vibra Music</p>
-<audio id="audio" controls>
-<source id="audioSource" src="ggrrgadiz.mp3" type="audio/mpeg">
+<html>
+<body style="background:black;color:white;text-align:center;padding:30px">
+<h1>VIBRA.</h1>
+<h2>Ggrrgadiz</h2>
+<p>Sewersydaa ft. Toxic Lyrikali, Skillo</p>
+<audio controls>
+<source src="ggrrgadiz.mp3" type="audio/mpeg">
 </audio>
-</div>
-</div>
-
-<script>
-const songs = [
-{title:"Ggrrgadiz",artist:"Sewersydaa ft. Toxic Lyrikali, Skillo",src:"ggrrgadiz.mp3"},
-];
-const list = document.getElementById('list');
-function render(filter=""){
-  list.innerHTML="";
-  songs.filter(s=>s.title.toLowerCase().includes(filter.toLowerCase())||s.artist.toLowerCase().includes(filter.toLowerCase())).forEach((s)=>{
-    const d=document.createElement('div');
-    d.className='song';
-    d.innerHTML=`<div class="song-info"><b>${s.title}</b><p>${s.artist}</p></div><button class="play">▶</button>`;
-    d.querySelector('button').onclick=()=>{
-      document.getElementById('pTitle').innerText=s.title;
-      document.getElementById('pArtist').innerText=s.artist;
-      const a=document.getElementById('audio');
-      const src=document.getElementById('audioSource');
-      src.src=s.src;
-      a.load();
-      a.play();
-    };
-    list.appendChild(d);
-  });
-}
-document.getElementById('search').oninput=(e)=>render(e.target.value);
-render();
-</script>
 </body>
 </html>
