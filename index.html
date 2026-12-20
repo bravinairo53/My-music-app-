@@ -16,12 +16,7 @@ body{background:#0a0a0f;color:white;padding:16px}
 .hero h1 span{color:#a855f7}
 .hero p{color:#aaa;margin-top:6px}
 .hero button{background:#a855f7;border:none;color:white;padding:10px 18px;border-radius:20px;margin-top:12px;font-weight:bold}
-.vip{background:linear-gradient(90deg,#a855f7,#ec4899);padding:14px;border-radius:14px;margin:16px 0;display:flex;justify-content:space-between;align-items:center}
-.vip button{background:white;color:black;border:none;padding:8px 14px;border-radius:20px;font-weight:bold}
 .search{width:100%;padding:12px;border-radius:25px;border:1px solid #333;background:#1a1a22;color:white;margin:10px 0}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.filters button{background:#1a1a22;color:white;border:1px solid #333;padding:8px 14px;border-radius:20px}
-.filters button.active{background:#a855f7}
 .song{display:flex;gap:12px;align-items:center;background:#15151d;padding:10px;border-radius:12px;margin-bottom:10px}
 .song img{width:55px;height:55px;border-radius:10px;object-fit:cover}
 .song-info{flex:1}
@@ -31,55 +26,20 @@ body{background:#0a0a0f;color:white;padding:16px}
 .player{position:fixed;bottom:0;left:0;right:0;background:#15151d;padding:12px;display:flex;align-items:center;gap:12px}
 .player img{width:50px;height:50px;border-radius:10px}
 .player-info{flex:1}
-audio{width:100%}
+audio{width:100%;margin-top:6px}
 </style>
 </head>
 <body>
-
-<div class="top">
-<div class="logo">VIBRA<span>.</span></div>
-<button class="premium">VIBRA PREMIUM</button>
-</div>
-
-<div class="hero">
-<h1>Music That<br><span>Moves You</span></h1>
-<p>Stream. Download. Vibe. Made by Bravin in Kenya</p>
-<button>▶ Play All</button>
-</div>
-
-<div class="vip">
-<div><b>VIBRA PREMIUM</b><br><small>Ad-free • Offline • High Quality</small></div>
-<button>Go Premium</button>
-</div>
-
+<div class="top"><div class="logo">VIBRA<span>.</span></div><button class="premium">VIBRA PREMIUM</button></div>
+<div class="hero"><h1>Music That<br><span>Moves You</span></h1><p>Stream. Download. Vibe. Made by Bravin in Kenya</p></div>
 <input class="search" id="search" placeholder="🔍 Search songs, artists...">
-
-<div class="filters">
-<button class="active">All</button>
-<button>Gengetone</button>
-<button>Amapiano</button>
-<button>Gospel</button>
-<button>Afrobeats</button>
-</div>
-
 <h3>Trending Now 🔥</h3>
-<div id="list" style="margin-top:12px;padding-bottom:100px"></div>
-
-<div class="player">
-<img id="pImg" src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=200">
-<div class="player-info"><b id="pTitle">Choose a song</b><p id="pArtist">Vibra Music</p></div>
-<button class="play" onclick="document.getElementById('audio').play()">▶</button>
-</div>
-<audio id="audio" controls style="display:none"></audio>
-
+<div id="list" style="margin-top:12px;padding-bottom:130px"></div>
+<div class="player"><img id="pImg" src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=200"><div class="player-info"><b id="pTitle">Choose a song</b><p id="pArtist">Vibra Music</p><audio id="audio" controls></audio></div></div>
 <script>
 const songs = [
-{title:"Ggrrgadiz",artist:"Sewersydaa ft. Toxic Lyrikali, Skillo",img:"https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=200",src:"Sewersydaa - Ggrrgadiz ft Toxic Lyrikali Skillo Official .mp3",date:"2026-06-14"},
-{title:"Sunday Praise",artist:"Bravin Choir",img:"https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=200",src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",date:"2026-06-12"},
-{title:"Amapiano Love",artist:"Bravin",img:"https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=200",src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",date:"2026-06-10"},
-{title:"Nairobi Nights",artist:"Bravin ft. DJ",img:"https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=200",src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",date:"2026-06-08"},
+{title:"Ggrrgadiz",artist:"Sewersydaa ft. Toxic Lyrikali, Skillo",img:"https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=200",src:"Sewersydaa_-__Ggrrgadiz__ft._Toxic_Lyrikali___Skillo___Official_Music_Video_(256K).mp3"},
 ];
-
 const list = document.getElementById('list');
 function render(filter=""){
   list.innerHTML="";
