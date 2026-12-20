@@ -6,7 +6,7 @@
 <title>Vibra Music</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0b0b12;color:#fff;padding:16px;padding-bottom:260px}
+body{background:#0b0b12;color:#fff;padding:16px;padding-bottom:280px}
 .top{display:flex;justify-content:space-between;align-items:center}
 .logo-wrap{display:flex;align-items:center;gap:10px}
 .logo-wrap img{width:46px;height:46px;border-radius:50%;border:2px solid #a855f7;object-fit:cover}
@@ -31,11 +31,10 @@ h3{margin:16px 0 10px;font-size:18px}
 .song-info{flex:1;min-width:0}.song-info b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.song-info p{color:#999;font-size:12px}
 .play{width:42px;height:42px;border-radius:50%;background:#a855f7;border:none;color:#fff;font-size:16px}
 .player{position:fixed;bottom:0;left:0;right:0;background:#13131b;padding:12px;border-top:1px solid #222;z-index:20}
-audio{width:100%;margin-top:6px}
+.player iframe{width:100%;height:150px;border:0;border-radius:12px;margin-top:6px}
 .empty{text-align:center;color:#777;margin-top:30px}
-/* ADDED - VEE + ADMIN + LYRICS - SAME DESIGN */
-.vee-btn{position:fixed;bottom:115px;right:14px;width:62px;height:62px;border-radius:50%;background:#a855f7;border:3px solid gold;font-size:28px;z-index:30;cursor:pointer}
-.vee-box{display:none;position:fixed;bottom:185px;right:12px;left:12px;background:#17171f;border:2px solid #a855f7;border-radius:20px;padding:14px;z-index:31;max-height:380px;overflow-y:auto}
+.vee-btn{position:fixed;bottom:185px;right:14px;width:62px;height:62px;border-radius:50%;background:#a855f7;border:3px solid gold;font-size:28px;z-index:30;cursor:pointer}
+.vee-box{display:none;position:fixed;bottom:255px;right:12px;left:12px;background:#17171f;border:2px solid #a855f7;border-radius:20px;padding:14px;z-index:31;max-height:380px;overflow-y:auto}
 .vee-chat{max-height:200px;overflow-y:auto;margin:10px 0}
 .msg{padding:10px;border-radius:14px;margin:6px 0;max-width:88%}
 .veeMsg{background:white;color:black}
@@ -54,7 +53,7 @@ audio{width:100%;margin-top:6px}
 <body>
 <div class="top"><div class="logo-wrap"><img src="IMG-20261220-WA8484.jpg"><div class="logo">VIBRA<span>.</span></div></div><button class="premium" onclick="showPremium()">PREMIUM</button></div>
 <div class="hero"><img src="IMG-20261220-WA8484.jpg"><div><h1>Music That<br>Moves You</h1><p>Made by Bravin 🇰🇪 • Kenya to the World</p><p id="bossTop" style="display:none;color:gold;font-weight:bold">👑 BOSS MODE • BRAVIN</p></div></div>
-<input class="search" id="search" placeholder="🔍 Search any song, artist...">
+<input class="search" id="search" placeholder="🔍 Search Vibra test...">
 <div class="chips">
 <button class="active" onclick="filterCat('all',this)">All 🔥</button>
 <button onclick="filterCat('kenya',this)">Kenya 🇰🇪</button>
@@ -65,7 +64,6 @@ audio{width:100%;margin-top:6px}
 <button onclick="filterCat('dancehall',this)">Dancehall 🇯🇲</button>
 </div>
 
-<!-- PREMIUM BOX - HIDDEN UNTIL TAP -->
 <div id="premiumBox" class="premium-box" style="display:none">
 <h3>👑 VIBRA PREMIUM - KES 20</h3>
 <p>Daily KES 20 • Weekly KES 100 • Monthly KES 300<br>Ad-free • Offline • All Lyrics</p>
@@ -73,14 +71,12 @@ audio{width:100%;margin-top:6px}
 <button class="premium" style="background:white;color:black;width:100%;margin-top:10px;padding:12px" onclick="paid()">I HAVE PAID - KES 20</button>
 </div>
 
-<!-- LYRICS BOX -->
 <div id="lyricsBox" class="lyrics-box"><b id="lyricTitle" style="color:#a855f7">🎤 Lyrics</b><div id="lyricText">Play a song and lyrics will show here.</div></div>
 
 <h3 id="title">Trending Now 🔥</h3>
 <div id="list"></div>
 <div class="empty" id="empty" style="display:none">No results. Try another search.</div>
 
-<!-- ADMIN - FINGERPRINT - KEPT -->
 <div class="admin-card">
 <b>👑 Admin - Fingerprint Only</b><br><span style="color:#999;font-size:13px">Only Boss Bravin's fingerprint</span><br>
 <button class="finger" onclick="fingerprintLogin()">👆 LOGIN WITH FINGERPRINT</button>
@@ -88,7 +84,6 @@ audio{width:100%;margin-top:6px}
 <p id="statsBox" style="font-size:13px"></p>
 </div>
 
-<!-- VEE FLOATING BUTTON - SHE IS HERE -->
 <button class="vee-btn" onclick="toggleVee()">💜</button>
 <div class="vee-box" id="veeBox">
 <div style="display:flex;align-items:center;gap:10px"><img src="IMG-20261220-WA8484.jpg" style="width:44px;height:44px;border-radius:50%;border:2px solid gold;object-fit:cover"><div><b>Vee 💜</b><br><span style="font-size:12px;color:#999">Your AI Assistant • Online</span></div><button onclick="toggleVee()" style="margin-left:auto;background:#222;color:white;border:none;padding:8px 12px;border-radius:20px">X</button></div>
@@ -96,33 +91,36 @@ audio{width:100%;margin-top:6px}
 <div class="vee-input"><input id="userInput" placeholder="Talk to Vee..."><button onclick="talkToVee()">Send</button></div>
 </div>
 
-<div class="player"><b id="pTitle">Choose a song</b><p id="pArtist" style="color:#999;font-size:13px">Vibra Music</p><audio id="audio" controls></audio><button onclick="showLyrics()" style="background:#a855f7;border:none;color:white;padding:6px 12px;border-radius:20px;margin-top:6px;font-weight:bold">🎤 Show Lyrics</button></div>
+<div class="player"><b id="pTitle">Choose a song</b><p id="pArtist" style="color:#999;font-size:13px">Vibra Music</p>
+<div id="playerBox"><p style="color:#999;font-size:13px;margin-top:6px">Tap Play on Vibra test to play FULL song</p></div>
+<button onclick="showLyrics()" style="background:#a855f7;border:none;color:white;padding:6px 12px;border-radius:20px;margin-top:6px;font-weight:bold">🎤 Show Lyrics</button></div>
 
 <script>
-let currentCat='all'; let trending=[]; let isAdmin=false; let totalEarned=0; let totalUsers=0; let payments=0; let currentSong=null;
+let currentCat='all'; let isAdmin=false; let totalEarned=0; let totalUsers=0; let payments=0; let currentSong=null;
+
+// === VIBRA SONGS - AUDIOMACK FULL, NO ITUNES ===
+let trending=[
+  {title:"Vibra test", artist:"Vibra", cat:"afrobeats", img:"https://via.placeholder.com/600x600/a855f7/ffffff?text=VIBRA+TEST", audiomack:"https://audiomack.com/embed/song/bravinairo53/vibra-test-2", link:"https://audiomack.com/bravinairo53/song/vibra-test-2"},
+  {title:"Vibra test", artist:"Vibra", cat:"kenya", img:"https://via.placeholder.com/600x600/ec4899/ffffff?text=VIBRA", audiomack:"https://audiomack.com/embed/song/bravinairo53/vibra-test-2", link:"https://audiomack.com/bravinairo53/song/vibra-test-2"}
+];
+
 function showPremium(){ let b=document.getElementById('premiumBox'); b.style.display=b.style.display==='none'?'block':'none'; b.scrollIntoView(); }
 function showLyrics(){ let l=document.getElementById('lyricsBox'); l.style.display='block'; l.scrollIntoView(); }
 function toggleVee(){ let v=document.getElementById('veeBox'); v.style.display=v.style.display==='block'?'none':'block'; }
-async function loadTrending(){
-  try{
-    let r=await fetch('https://<iframe src="https://audiomack.com/embed/song/bravinairo53/vibra-test-2" width="100%" height="150" frameborder="0" scrolling="no"></iframe>);
-    let j=await r.json();
-    trending=j.results.map(x=>({title:x.trackName,artist:x.artistName,cat:'kenya',img:x.artworkUrl100.replace('100x100','600x600'),preview:x.previewUrl}));
-    renderTrending();
-  }catch(e){ renderTrending(); }
-}
+
 function renderTrending(){
   let el=document.getElementById('list'); el.innerHTML="";
-  let list=trending;
-  el.innerHTML='<div class="grid">'+list.map((s,i)=>`<div class="card"><img src="${s.img}"><b>${s.title}</b><p>${s.artist}</p><button onclick="playAt(${i})">▶ Play</button></div>`).join('')+'</div>';
-  window._list=list;
+  let list=trending.filter(s=> currentCat==='all' || s.cat===currentCat);
+  el.innerHTML='<div class="grid">'+list.map((s,i)=>`<div class="card"><img src="${s.img}"><b>${s.title}</b><p>${s.artist} • FULL 3:34</p><button onclick="playAt(${trending.indexOf(s)})">▶ Play FULL</button></div>`).join('')+'</div>';
+  window._list=trending;
 }
-function playAt(i){ playSong(window._list[i]); }
+function playAt(i){ playSong(trending[i]); }
 function playSong(s){
   currentSong=s;
   document.getElementById('pTitle').innerText=s.title;
-  document.getElementById('pArtist').innerText=s.artist;
-  let a=document.getElementById('audio'); a.src=s.preview; a.play();
+  document.getElementById('pArtist').innerText=s.artist+" • FULL on Audiomack";
+  // AUDIOMACK PLAYER - REPLACES ITUNES AUDIO
+  document.getElementById('playerBox').innerHTML=`<iframe src="${s.audiomack}" allow="autoplay"></iframe><p style="font-size:12px;margin-top:4px"><a href="${s.link}" target="_blank" style="color:#a855f7">Open on Audiomack ↗</a></p>`;
   document.getElementById('lyricTitle').innerText="🎤 "+s.title+" - "+s.artist;
   document.getElementById('lyricText').innerText="Playing "+s.title+" by "+s.artist+"\n\n[Verse]\nFeel the vibe, Vibra a play\nNairobi to Kingston, we a stay\n\n[Chorus]\nMusic that moves you, all night long\nVibra a play, sing along";
   document.getElementById('lyricsBox').style.display='block';
@@ -130,28 +128,22 @@ function playSong(s){
 function filterCat(c,btn){
   currentCat=c; document.querySelectorAll('.chips button').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
   document.getElementById('title').innerText= c==='all' ? 'Trending Now 🔥' : c.charAt(0).toUpperCase()+c.slice(1)+' 🇰🇪';
-  if(c==='all'){ renderTrending(); return; }
-  doSearch(c);
+  renderTrending();
 }
-async function doSearch(q){
+function doSearch(q){
   if(!q){ document.getElementById('title').innerText='Trending Now 🔥'; renderTrending(); return; }
   document.getElementById('title').innerText='Results for "'+q+'"';
-  try{
-    let r=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&media=music&limit=20');
-    let j=await r.json();
-    let songs=j.results.map(x=>({title:x.trackName,artist:x.artistName,preview:x.previewUrl,img:x.artworkUrl100}));
-    let el=document.getElementById('list'); el.innerHTML="";
-    document.getElementById('empty').style.display= songs.length? 'none':'block';
-    songs.forEach(s=>{
-      let d=document.createElement('div'); d.className='song';
-      d.innerHTML=`<img src="${s.img}"><div class="song-info"><b>${s.title}</b><p>${s.artist}</p></div><button class="play">▶</button>`;
-      d.querySelector('button').onclick=()=>playSong(s);
-      el.appendChild(d);
-    });
-  }catch(e){}
+  let songs=trending.filter(s=> (s.title+" "+s.artist).toLowerCase().includes(q.toLowerCase()));
+  let el=document.getElementById('list'); el.innerHTML="";
+  document.getElementById('empty').style.display= songs.length? 'none':'block';
+  songs.forEach(s=>{
+    let d=document.createElement('div'); d.className='song';
+    d.innerHTML=`<img src="${s.img}"><div class="song-info"><b>${s.title}</b><p>${s.artist} • FULL</p></div><button class="play">▶</button>`;
+    d.querySelector('button').onclick=()=>playSong(s);
+    el.appendChild(d);
+  });
 }
 document.getElementById('search').addEventListener('keydown',e=>{ if(e.key==='Enter') doSearch(e.target.value); });
-// VEE + ADMIN - ADDED, YOUR DESIGN NOT CHANGED
 function fingerprintLogin(){
   let ok=confirm("Use your phone fingerprint to login as Boss Bravin? Tap OK then use fingerprint.");
   if(ok){
@@ -182,7 +174,8 @@ function talkToVee(){
       addVee("Yes Boss, I know it's you, Bravin. How was your day?"); return;
     }
     totalUsers=1;
-    if(low.includes('music')||low.includes('song')||low.includes('kartel')||low.includes('skilibeng')) addVee("Sawa! Search any song above - Vybz Kartel, Skilibeng, Rema, Bien, all there 🔥");
+    if(low.includes('play')||low.includes('vibra test')){ addVee("Playing Vibra test FULL now 🔥 Tap Play below!"); playSong(trending[0]); }
+    else if(low.includes('music')||low.includes('song')) addVee("Sawa! Tap Play on Vibra test - FULL song, no 30 sec 🔥");
     else if(low.includes('lyric')) addVee("Play any song, tap Show Lyrics, I will show you 🎤");
     else if(low.includes('pay')||low.includes('premium')) addVee("Easy! Tap PREMIUM at top, send KES 20 💜");
     else if(low.includes('hi')||low.includes('sasa')) addVee("Sasa! 😄 What vibe - Dancehall, Afrobeats or Kenyan?");
@@ -191,7 +184,7 @@ function talkToVee(){
   },500);
 }
 document.getElementById('userInput').addEventListener('keypress',function(e){ if(e.key==='Enter') talkToVee(); });
-loadTrending();
+renderTrending();
 </script>
 </body>
 </html>
