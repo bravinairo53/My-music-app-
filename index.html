@@ -2,18 +2,23 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>vibra music - Better Than Spotify</title>
+<title>Vibra Music</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0a0a0a;color:white;padding-bottom:110px}
+body{background:#0a0a0a;color:white;padding-bottom:120px}
 .top{padding:20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:24px;font-weight:900}
+.logo{font-size:26px;font-weight:900;letter-spacing:1px}
 .logo span{color:#1ed760}
-.pill{background:#222;padding:8px 16px;border-radius:20px;font-size:13px}
+.pill{background:#222;padding:8px 14px;border-radius:20px;font-size:12px}
 .hero{margin:15px;background:linear-gradient(135deg,#1ed760,#7c3aed,#ff0066);padding:25px;border-radius:20px}
 .hero h1{font-size:32px;line-height:1.1}
 .hero p{margin:10px 0;opacity:.9}
-.hero button{background:white;color:black;border:0;padding:12px 22px;border-radius:30px;font-weight:800}
+.hero button{background:white;color:black;border:0;padding:12px 22px;border-radius:30px;font-weight:800;margin-right:8px}
+.premium-box{margin:15px;background:#1a1a1a;border:1px solid #1ed760;padding:20px;border-radius:20px;text-align:center}
+.premium-box h2{color:#1ed760}
+.premium-box p{margin:8px 0;color:#ccc;font-size:14px}
+.premium-box button{background:#1ed760;color:black;border:0;padding:12px 20px;border-radius:30px;font-weight:800;width:100%;margin-top:10px}
+.admin-link{color:#777;font-size:12px;margin-top:10px;display:block;text-align:center}
 .search{margin:0 15px;background:#1e1e1e;padding:13px 15px;border-radius:30px;display:flex;gap:10px}
 .search input{background:none;border:0;outline:0;color:white;width:100%;font-size:15px}
 .section{padding:20px 15px 5px;font-size:18px;font-weight:800}
@@ -25,21 +30,28 @@ body{background:#0a0a0a;color:white;padding-bottom:110px}
 .list{padding:0 15px}
 .song{display:flex;align-items:center;gap:12px;background:#181818;padding:10px;border-radius:15px;margin-bottom:10px}
 .song img{width:55px;height:55px;border-radius:10px;object-fit:cover}
-.song-info{flex:1}
-.song-info b{font-size:15px}
-.song-info p{color:#aaa;font-size:12px}
+.song-info{flex:1}.song-info b{font-size:15px}.song-info p{color:#aaa;font-size:12px}
 .playbtn{width:42px;height:42px;border-radius:50%;background:#1ed760;border:0;font-size:18px}
 .player{position:fixed;bottom:0;left:0;right:0;background:#181818;border-top:1px solid #333;padding:12px 15px;display:flex;align-items:center;gap:12px}
 .player img{width:48px;height:48px;border-radius:8px;object-fit:cover}
-.player-info{flex:1}
-.player-info b{font-size:14px}
-.player-info p{color:#aaa;font-size:12px}
+.player-info{flex:1}.player-info b{font-size:14px}.player-info p{color:#aaa;font-size:12px}
 #progress{width:100%;accent-color:#1ed760}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo">Vibra<span> MUSIC</span></div><div class="pill">Premium Free</div></div>
+<div class="top"><div class="logo">VIBRA<span> 🎵</span></div><div class="pill" id="statusPill">Free Trial</div></div>
 <div class="hero"><p>🔥 Made by Bravin in Kenya</p><h1>Music That<br>Hits Different.</h1><p>Afro • Amapiano • Gengetone • Gospel</p><button onclick="playSong(0)">▶ Play Now</button></div>
+
+<div class="premium-box" id="premiumBox">
+<h2>VIBRA PREMIUM 👑</h2>
+<p>1 Month FREE for everyone</p>
+<p>Then only <b style="color:white">50 KSh / month</b> via M-Pesa</p>
+<p>• No ads • Download songs • High quality</p>
+<button onclick="goPremium()">Go Premium - Start FREE Month</button>
+<a class="admin-link" href="#" onclick="adminLogin()">Admin Login</a>
+<p id="premiumMsg" style="color:#1ed760;font-size:13px;margin-top:8px"></p>
+</div>
+
 <div class="search">🔍 <input id="search" placeholder="Search songs, artists..." oninput="filterSongs()"></div>
 <div class="section">Made For You</div>
 <div class="grid">
@@ -50,7 +62,7 @@ body{background:#0a0a0a;color:white;padding-bottom:110px}
 </div>
 <div class="section">Top Songs 🔥</div>
 <div class="list" id="songList"></div>
-<div class="player"><img id="pImg" src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=200"><div class="player-info"><b id="pTitle">Select a song</b><p id="pArtist">Bravin Music</p><input type="range" id="progress" value="0"></div><button class="playbtn" id="mainPlay" onclick="togglePlay()">▶</button></div>
+<div class="player"><img id="pImg" src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=200"><div class="player-info"><b id="pTitle">Select a song</b><p id="pArtist">Vibra Music</p><input type="range" id="progress" value="0"></div><button class="playbtn" id="mainPlay" onclick="togglePlay()">▶</button></div>
 <audio id="audio" ontimeupdate="updateProgress()"></audio>
 <script>
 const songs=[
@@ -66,53 +78,21 @@ function playSong(i){current=i;let s=songs[i];document.getElementById('pImg').sr
 function togglePlay(){if(audio.paused){audio.play();document.getElementById('mainPlay').innerText='⏸';}else{audio.pause();document.getElementById('mainPlay').innerText='▶';}}
 function updateProgress(){if(audio.duration) document.getElementById('progress').value=(audio.currentTime/audio.duration)*100;}
 function filterSongs(){let q=document.getElementById('search').value.toLowerCase();render(songs.filter(s=>s.title.toLowerCase().includes(q)||s.artist.toLowerCase().includes(q)));}
-render();
+function goPremium(){
+let start=localStorage.getItem('vibra_trial');
+if(!start){localStorage.setItem('vibra_trial',Date.now());document.getElementById('premiumMsg').innerText='✅ Your 1 Month FREE trial started! Enjoy Premium. After 1 month, pay 50 KSh via M-Pesa.';updateStatus();}
+else{document.getElementById('premiumMsg').innerText='You already used FREE month. To continue Premium, pay 50 KSh via M-Pesa to Bravin and WhatsApp your receipt.';}
+}
+function adminLogin(){
+let code=prompt('Enter Admin Code (Admin Only):');
+if(code==='BRAVIN123'){localStorage.setItem('vibra_admin','yes');updateStatus();alert('Welcome Admin Bravin 👑 Premium FREE Forever');}
+else{alert('Wrong code. Access denied.');}
+}
+function updateStatus(){
+if(localStorage.getItem('vibra_admin')==='yes'){document.getElementById('statusPill').innerText='👑 ADMIN';document.getElementById('premiumMsg').innerText='Admin Mode: Premium FREE Forever';}
+else if(localStorage.getItem('vibra_trial')){document.getElementById('statusPill').innerText='👑 PREMIUM TRIAL';}
+}
+updateStatus();render();
 </script>
 </body>
 </html>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vibra Music - Better Than Spotify</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0a0a0a;color:white;padding-bottom:110px}
-.top{padding:20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:24px;font-weight:900}
-.logo span{color:#1ed760}
-.pill{background:#222;padding:8px 16px;border-radius:20px;font-size:13px}
-.hero{margin:15px;background:linear-gradient(135deg,#1ed760,#7c3aed,#ff0066);padding:25px;border-radius:20px}
-.hero h1{font-size:32px;line-height:1.1}
-.hero p{margin:10px 0;opacity:.9}
-.hero button{background:white;color:black;border:0;padding:12px 22px;border-radius:30px;font-weight:800}
-.search{margin:0 15px;background:#1e1e1e;padding:13px 15px;border-radius:30px;display:flex;gap:10px}
-.search input{background:none;border:0;outline:0;color:white;width:100%;font-size:15px}
-.section{padding:20px 15px 5px;font-size:18px;font-weight:800}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px}
-.card{background:#181818;padding:12px;border-radius:15px}
-.card img{width:100%;height:110px;object-fit:cover;border-radius:12px}
-.card h3{margin:8px 0 2px;font-size:15px}
-.card p{color:#aaa;font-size:12px}
-.list{padding:0 15px}
-.song{display:flex;align-items:center;gap:12px;background:#181818;padding:10px;border-radius:15px;margin-bottom:10px}
-.song img{width:55px;height:55px;border-radius:10px;object-fit:cover}
-.song-info{flex:1}
-.song-info b{font-size:15px}
-.song-info p{color:#aaa;font-size:12px}
-.playbtn{width:42px;height:42px;border-radius:50%;background:#1ed760;border:0;font-size:18px}
-.player{position:fixed;bottom:0;left:0;right:0;background:#181818;border-top:1px solid #333;padding:12px 15px;display:flex;align-items:center;gap:12px}
-.player img{width:48px;height:48px;border-radius:8px;object-fit:cover}
-.player-info{flex:1}
-.player-info b{font-size:14px}
-.player-info p{color:#aaa;font-size:12px}
-#progress{width:100%;accent-color:#1ed760}
-</style>
-</head>
-<body>
-<div class="top"><div class="logo">Vibra<span> MUSIC</span></div><div class="pill">Premium Free</div></div>
-<div class="hero"><p>🔥 Made by Bravin in Kenya</p><h1>Music That<br>Hits Different.</h1><p>Afro • Amapiano • Gengetone • Gospel</p><button onclick="playSong(0)">▶ Play Now</button></div>
-<div class="search">🔍 <input id="search" placeholder="Search songs, artists..." oninput="filterSongs()"></div>
-<div class="section">Made For You</div>
-<div class="grid">
-<div class="card" onclick="playSong(0)"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400"><h3>Afro Hits</h3><p>Bravin • 24 songs</p></div>
-<div class="card" onclick="playSong(1)"><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400"><h3>Amapiano Vibes</h3><p>DJ Mix • 18 songs</p></div>
-<div class="card" onclick="playSong(2)"><img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400"><h3>Gengetone</h3><p>Nairobi • 32 songs</p></div>
-<div class="card" onclick="playSong(3)"><img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=400"><h3>Gospel Lift</h3><p>Sunday
