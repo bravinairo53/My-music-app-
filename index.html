@@ -101,3 +101,52 @@ function toggleVideo(){let v=songs[currentIndex];if(v.type==='youtube'){let yt=d
 function nextSong(){playSong((currentIndex+1)%songs.length)}function prevSong(){playSong((currentIndex-1+songs.length)%songs.length)}
 function login(){if(confirm('Login as Boss Bravin?')){document.getElementById('adminStatus').innerText='✅ Logged in';document.getElementById('uploadBox').style.display='block'}}
 function addSong(){let t=document.getElementById('vTitle').value.trim();let a=document.getElementById('vArtist').value.trim()||'Bravin';let cat=document.getElementById('vCat').value.trim()||'Gengetone';let l=document.getElementById('vLink').value.trim();let lyr=document.getElementById('vLyrics').value.trim()||'Lyrics soon...';if(!t||!l){alert('Need title + .mp3');return}
+// === SYNC SEARCH ENGINE - NEW ===
+let isSyncing = false;
+function syncLibrary(){
+  try{
+    let saved = JSON.parse(localStorage.getItem('vibra_saved')||'[]');
+    saved.forEach(s=>{ if(!songs.find(x=>x.src===s.src)) songs.push(s) });
+  }catch(e){}
+}
+function saveSync(){
+  try{ localStorage.setItem('vibra_saved', JSON.stringify(songs.slice(0,30))); }catch(e){}
+}
+function clearSearch(){
+  document.getElementById('search').value='';
+  document.getElementById('status').style.display='none';
+  document.getElementById('sectionTitle').innerText='Made For You - 8 Full Songs';
+  render(songs);
+}
+async function doSearch(){
+  let q = document.getElementById('search').value.trim();
+  if(!q){ clearSearch(); return; }
+  syncLibrary();
+  // 1. SYNC - Show local instantly, no waiting
+  document.getElementById('sectionTitle').innerText='🌐 Internet Results for "'+q+'"';
+  let local = songs.filter(s=>s.title.toLowerCase().includes(q.toLowerCase())||s.artist.toLowerCase().includes(q.toLowerCase())||s.lyrics.toLowerCase().includes(q.toLowerCase()));
+  render(local);
+  document.getElementById('status').style.display='block';
+  document.getElementById('status').innerHTML='🌐 Syncing... showing local first, internet coming...<br><button onclick="clearSearch()" style="background:#1db954;border:none;padding:10px 20px;border-radius:20px;font-weight:900;margin-top:8px">❌ Clear Search</button>';
+  // 2. SYNC INTERNET - Jamendo + Archive in background
+  let all = [...local];
+  try{
+    let r = await fetch('https://api.jamendo.com/v3.0/tracks/?client_id=56d30c95&format=json&limit=10&search='+encodeURIComponent(q)+'&include=musicinfo');
+    let d = await r.json();
+    (d.results||[]).forEach(x=>{ all.push({title:x.name+' - FULL',artist:x.artist_name,cat:'Internet',mood:'chill',type:'mp3',src:x.audio,video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',img:x.image||'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400',lyrics:'FULL from Internet (Jamendo). Artist: '+x.artist_name}) });
+  }catch(e){}
+  try{
+    let r2 = await fetch('https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'+AND+mediatype:audio&fl[]=identifier,title,creator&rows=6&output=json');
+    let d2 = await r2.json();
+    (d2.response.docs||[]).forEach(doc=>{ all.push({title:(doc.title||'Archive')+' - FULL',artist:doc.creator||'Archive',cat:'Internet',mood:'chill',type:'mp3',src:'https://archive.org/download/'+doc.identifier+'/'+doc.identifier+'.mp3',video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',img:'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400',lyrics:'FULL from Internet Archive.'}) });
+  }catch(e){}
+  // 3. SYNC FINISH - Merge + Save + Show
+  all.forEach(v=>{ if(songs.indexOf(v)===-1) songs.push(v) });
+  saveSync();
+  document.getElementById('status').style.display='none';
+  render(all);
+  if(all.length===0){
+    document.getElementById('status').style.display='block';
+    document.getElementById('status').innerHTML='No free song for "'+q+'". For Vybz Kartel, use YouTube box below - FULL.<br><button onclick="clearSearch()" style="background:#1db954;border:none;padding:10px 20px;border-radius:20px;font-weight:900;margin-top:8px">Show All Songs</button>';
+  }
+  }
