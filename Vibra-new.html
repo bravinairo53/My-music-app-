@@ -1,224 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vibra — Stream Music</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vibra - Internet Search Engine</title>
 <style>
-:root{--bg-main:#0f0f13;--bg-card:#1a1a22;--bg-hover:#252530;--accent:#1db954;--accent-vee:#8b5cf6;--text-main:#fff;--text-dim:#a1a1aa}
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-body{background:var(--bg-main);color:var(--text-main);padding-bottom:170px}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:rgba(15,15,19,.95);position:sticky;top:0;z-index:20;border-bottom:1px solid #27272a;gap:10px}
-.logo{font-size:1.5rem;font-weight:800;color:var(--accent);cursor:pointer;white-space:nowrap}
-.searchWrap{flex:1;position:relative}
-.search{width:100%;background:#242424;border:2px solid #333;border-radius:30px;color:#fff;padding:11px 16px;font-size:15px}
-.search:focus{border-color:var(--accent);outline:none}
-.suggest{position:absolute;top:46px;left:0;right:0;background:#1e1e26;border-radius:12px;overflow:hidden;display:none;z-index:40;border:1px solid #333}
-.suggest div{padding:12px 14px;border-bottom:1px solid #242424;cursor:pointer}
-.vee-toggle-btn{background:var(--accent-vee);color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:600;cursor:pointer;white-space:nowrap}
-main{max-width:800px;margin:18px auto;padding:0 16px}
-.trend{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
-.trend button{background:#242424;color:#fff;border:none;padding:7px 13px;border-radius:20px;white-space:nowrap;cursor:pointer}
-h2{font-size:1.2rem;margin:14px 0;color:var(--text-dim)}
-.track-list{display:flex;flex-direction:column;gap:10px}
-.track-card{display:flex;justify-content:space-between;align-items:center;background:var(--bg-card);padding:14px 18px;border-radius:12px;cursor:pointer}
-.track-card:active,.track-card:hover{background:var(--bg-hover)}
-.track-card.active{border-left:4px solid var(--accent);background:var(--bg-hover)}
-.track-card img{width:52px;height:52px;border-radius:8px;object-fit:cover;margin-right:12px}
-.track-info{display:flex;align-items:center;flex:1;min-width:0}
-.track-info h3{font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.track-info p{font-size:.85rem;color:var(--text-dim)}
-.play-badge{background:var(--accent);color:#000;font-weight:700;font-size:.8rem;padding:7px 14px;border-radius:20px;white-space:nowrap}
-.bigPlayer{display:none;background:#1a1a22;border:2px solid var(--accent);border-radius:16px;padding:16px;margin-top:16px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#000;color:#fff;padding-bottom:240px}
+.top{position:sticky;top:0;z-index:20;background:#000;padding:12px;display:flex;gap:10px;align-items:center}
+.logo{font-size:26px;font-weight:900}.logo span{color:#1db954}
+.search{flex:1;background:#242424;border:2px solid #333;border-radius:30px;color:#fff;padding:12px 16px}
+.search:focus{border-color:#1db954;outline:none}
+.hero{margin:14px;background:linear-gradient(135deg,#1db954,#0a5c2e);border-radius:14px;padding:18px}
+.hero h1{font-size:30px;line-height:1.1}.hero p{font-size:13px;margin-top:6px}
+.trend{display:flex;gap:8px;overflow-x:auto;padding:0 14px}.trend button{background:#242424;color:#fff;border:none;padding:7px 13px;border-radius:20px;white-space:nowrap}
+h2{margin:18px 14px 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px}
+.card{background:#181818;border-radius:12px;padding:10px;cursor:pointer}.card:active{background:#2a2a2a}
+.thumb{width:100%;aspect-ratio:1/1;border-radius:10px;overflow:hidden;position:relative;background:#242424;display:flex;align-items:center;justify-content:center}
+.thumb img{width:100%;height:100%;object-fit:cover}.thumb span{position:absolute;font-size:40px}
+.card b{display:block;margin-top:8px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card p{font-size:12px;color:#a7a7a7}
+.card button{width:100%;margin-top:8px;background:#1db954;border:none;padding:9px;border-radius:20px;font-weight:900}
+.bigPlayer{display:none;margin:14px;background:#181818;border:2px solid #1db954;border-radius:16px;padding:16px}
 .bigPlayer img{width:100%;border-radius:12px;max-height:220px;object-fit:cover}
 .bigPlayer iframe{width:100%;height:220px;border-radius:12px;display:none;border:none}
-.bigPlayer video{width:100%;border-radius:12px;display:none;background:#000}
-.lyrics{background:#000;border-radius:12px;padding:14px;margin-top:12px;line-height:1.9;font-size:15px;white-space:pre-line;max-height:220px;overflow-y:auto}
-.row{display:flex;gap:8px}.row button{flex:1;padding:11px;border-radius:20px;border:none;font-weight:700;margin-top:10px;cursor:pointer}
-.yt-box{background:#1a1a22;border:2px solid #ff0000;border-radius:14px;padding:16px;margin-top:16px}
-.yt-box input{width:100%;padding:12px;border-radius:20px;border:none;background:#242424;color:#fff;margin-top:10px}
-.yt-box button{width:100%;padding:12px;border-radius:20px;border:none;font-weight:900;margin-top:10px;background:#ff0000;color:#fff;cursor:pointer}
-.admin{background:#1a1a22;border:2px solid gold;border-radius:14px;padding:16px;margin-top:16px}
-.admin button{width:100%;padding:12px;border-radius:20px;border:none;font-weight:900;margin-top:8px;cursor:pointer}
+.bigPlayer video{width:100%;border-radius:12px;display:none}
+.lyrics{background:#000;border-radius:12px;padding:14px;margin-top:12px;line-height:1.9;white-space:pre-line;max-height:220px;overflow-y:auto}
+.row{display:flex;gap:8px}.row button{flex:1;padding:11px;border-radius:20px;border:none;font-weight:900;margin-top:10px}
+.admin{margin:14px;background:#181818;border:2px solid gold;border-radius:14px;padding:16px}
 .admin input{width:100%;padding:11px;border-radius:20px;border:none;background:#242424;color:#fff;margin-top:8px}
-.player-bar{position:fixed;bottom:0;left:0;right:0;background:#18181b;border-top:1px solid #27272a;padding:12px 20px;display:flex;flex-direction:column;gap:8px;z-index:20}
-.now-playing{display:flex;justify-content:space-between;font-size:.9rem;gap:10px}
-audio{width:100%;height:36px}
-.vee-drawer{position:fixed;bottom:110px;right:20px;width:330px;max-width:calc(100vw - 40px);height:400px;background:#1e1e26;border:1px solid #3f3f46;border-radius:16px;display:none;flex-direction:column;overflow:hidden;z-index:30}
-.vee-drawer.open{display:flex}
-.vee-header{background:var(--accent-vee);padding:12px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
-.vee-close{background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer}
-.vee-messages{flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;font-size:.9rem}
-.msg{padding:10px 12px;border-radius:12px;max-width:85%;line-height:1.4}
-.msg.vee{background:#2e2e3a;align-self:flex-start}
-.msg.user{background:var(--accent-vee);align-self:flex-end}
-.vee-input-area{display:flex;border-top:1px solid #3f3f46;padding:8px;background:#18181b}
-.vee-input-area input{flex:1;background:transparent;border:none;color:#fff;padding:8px;outline:none}
-.vee-input-area button{background:var(--accent-vee);color:#fff;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600}
+.admin button{width:100%;padding:12px;border-radius:20px;border:none;font-weight:900;margin-top:8px}
+.player{position:fixed;bottom:0;left:0;right:0;background:#181818;padding:12px;border-top:1px solid #333;z-index:30}.player audio{width:100%;margin-top:8px}
+.vee-btn{position:fixed;bottom:250px;right:14px;width:60px;height:60px;border-radius:50%;background:#1db954;border:3px solid gold;font-size:26px;z-index:40}
+.vee-box{display:none;position:fixed;bottom:320px;left:12px;right:12px;background:#181818;border:2px solid #1db954;border-radius:18px;padding:14px;z-index:41}
+.chat{max-height:140px;overflow-y:auto;margin:10px 0}.msg{padding:10px;border-radius:12px;margin:6px 0;max-width:88%}.veeMsg{background:#fff;color:#000}.userMsg{background:#1db954;color:#000;margin-left:auto;text-align:right}
+.vee-in{display:flex;gap:6px}.vee-in input{flex:1;padding:11px;border-radius:20px;border:none;background:#242424;color:#fff}.vee-in button{background:#1db954;border:none;padding:11px 16px;border-radius:20px;font-weight:900}
 </style>
 </head>
 <body>
-
-<header>
-<div class="logo" onclick="location.reload()">VIBRA</div>
-<div class="searchWrap">
-<input class="search" id="search" placeholder="🔍 Search Vibra Engine - FULL songs...">
-<div class="suggest" id="suggest"></div>
-</div>
-<button class="vee-toggle-btn" onclick="toggleVee()">✨ Ask Vee</button>
-</header>
-
-<main>
-<div class="trend">
-<button onclick="quickSearch('Vybz Kartel')">🔥 Vybz Kartel</button>
-<button onclick="quickSearch('Dancehall')">Dancehall</button>
-<button onclick="quickSearch('Amapiano')">Amapiano</button>
-<button onclick="quickSearch('Gengetone')">Gengetone</button>
-<button onclick="quickSearch('Gospel')">Gospel</button>
-</div>
-
-<h2>Trending Streams - FULL Songs, No 30-Sec</h2>
-<div class="track-list" id="trackList"></div>
-<p id="status" style="text-align:center;color:#a1a1aa;padding:16px;display:none"></p>
-
-<div id="bigPlayer" class="bigPlayer">
-<img id="bigImg" src="">
-<iframe id="bigYT" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-<video id="bigVideo" controls playsinline></video>
-<h2 id="bigTitle" style="color:#fff;margin:10px 0 4px">Song</h2>
-<p id="bigArtist" style="color:#a1a1aa;font-size:14px">Artist</p>
-<div class="row"><button style="background:#fff;color:#000" onclick="toggleLyrics()">📜 LYRICS</button><button style="background:#ff2d55;color:#fff" onclick="toggleVideo()">🎬 VIDEO</button></div>
-<div id="lyricsBox" class="lyrics"></div>
-<div class="row"><button style="background:#1db954;color:#000" onclick="prevSong()">⏮ Prev</button><button style="background:#333;color:#fff" onclick="nextSong()">Next ⏭</button></div>
-</div>
-
-<div class="yt-box">
-<b>▶️ PLAY FULL SONG FROM YOUTUBE</b>
-<p style="font-size:13px;color:#a1a1aa;margin-top:6px">For Vybz Kartel / Diamond full songs: Copy YouTube link, paste here. Full song, legal - YouTube pays artist.</p>
-<input id="ytLink" placeholder="Paste YouTube link - https://youtube.com/watch?v=...">
-<input id="ytTitle" placeholder="Song title - e.g. Vybz Kartel - Fever">
-<button onclick="playYouTube()">▶ PLAY FULL SONG ON VIBRA</button>
-<button onclick="searchYouTube()" style="background:#fff;color:#000">🔍 SEARCH THIS ON YOUTUBE</button>
-</div>
-
-<div class="admin">
-<b>👑 Admin - Bravin Only</b>
-<button style="background:#00c853;color:#fff" onclick="login()">👆 LOGIN WITH FINGERPRINT</button>
-<p id="adminStatus" style="font-size:13px;color:#a1a1aa;margin-top:8px">Not logged in</p>
-<div id="uploadBox" style="display:none">
-<input id="vTitle" placeholder="Song title"><input id="vArtist" placeholder="Artist"><input id="vCat" placeholder="Category"><input id="vLink" placeholder="FULL .mp3 link - your own / licensed"><input id="vLyrics" placeholder="Lyrics">
-<button style="background:#1db954;color:#000" onclick="addSong()">+ ADD FULL SONG</button>
-</div>
-</div>
-</main>
-
-<div class="vee-drawer" id="veeDrawer">
-<div class="vee-header"><span>Vee • Vibra AI</span><button class="vee-close" onclick="toggleVee()">×</button></div>
-<div class="vee-messages" id="veeMessages"><div class="msg vee">Hey! I'm Vee. Search any song above, or ask me to play chill / party / gospel. For Vybz Kartel full, paste YouTube link below.</div></div>
-<div class="vee-input-area"><input id="veeInput" placeholder="Chat with Vee..." onkeypress="handleEnter(event)"><button onclick="sendMessage()">Send</button></div>
-</div>
-
-<div class="player-bar">
-<div class="now-playing"><span id="currentTitle">Select a song to stream</span><span id="currentArtist" style="color:var(--text-dim)">Vibra Full Music</span></div>
-<audio id="audioPlayer" controls preload="none"></audio>
-</div>
-
+<div class="top"><div class="logo">VIBRA<span>.</span></div><input class="search" id="search" placeholder="🔍 Search Internet - Vibra finds it itself..."><button onclick="doSearch()" style="background:#1db954;border:none;padding:11px 14px;border-radius:20px;font-weight:900">Search</button></div>
+<div class="hero"><p>🌐 VIBRA INTERNET ENGINE • NO AUDIOMACK • NO MERCHANT</p><h1>Search The<br>Internet For Music</h1><p id="heroText">Type any artist / song - Vibra searches internet itself</p></div>
+<div class="trend"><button onclick="quickSearch('Vybz Kartel')">🔥 Vybz Kartel</button><button onclick="quickSearch('Dancehall')">Dancehall</button><button onclick="quickSearch('Amapiano')">Amapiano</button><button onclick="quickSearch('Afrobeat')">Afrobeat</button><button onclick="quickSearch('Gospel')">Gospel</button></div>
+<h2 id="sectionTitle">Made For You - Vibra Library</h2>
+<div class="grid" id="grid"></div>
+<p id="status" style="text-align:center;color:#a7a7a7;padding:20px;display:none"></p>
+<div id="bigPlayer" class="bigPlayer"><img id="bigImg" src=""><iframe id="bigYT" allow="autoplay; encrypted-media" allowfullscreen></iframe><video id="bigVideo" controls playsinline></video><h2 id="bigTitle" style="margin:10px 0 4px">Song</h2><p id="bigArtist" style="color:#a7a7a7;font-size:14px">Artist</p><audio id="bigAudio" controls style="width:100%;margin-top:10px"></audio><div class="row"><button style="background:#fff;color:#000" onclick="toggleLyrics()">📜 LYRICS</button><button style="background:#ff2d55;color:#fff" onclick="toggleVideo()">🎬 VIDEO</button></div><div id="lyricsBox" class="lyrics"></div><div class="row"><button style="background:#1db954;color:#000" onclick="prevSong()">⏮ Prev</button><button style="background:#242424;color:#fff" onclick="nextSong()">Next ⏭</button></div></div>
+<div class="admin"><b>👑 Admin - Bravin Only</b><button style="background:#00c853;color:#fff" onclick="login()">👆 LOGIN WITH FINGERPRINT</button><p id="adminStatus" style="font-size:13px;color:#a7a7a7;margin-top:8px">Not logged in</p><div id="uploadBox" style="display:none"><input id="vTitle" placeholder="Song title"><input id="vArtist" placeholder="Artist"><input id="vCat" placeholder="Category"><input id="vLink" placeholder="FULL .mp3 link - your own"><input id="vLyrics" placeholder="Lyrics"><button style="background:#1db954;color:#000" onclick="addSong()">+ ADD SONG</button></div><p style="font-size:12px;color:#a7a7a7;margin-top:10px">For copyrighted artists (Vybz Kartel etc) - Vibra uses YouTube internet search below, not Audiomack.</p><button onclick="searchYouTube()" style="background:#ff0000;color:#fff">🔍 SEARCH THIS ON YOUTUBE INTERNET</button></div>
+<button class="vee-btn" onclick="document.getElementById('veeBox').style.display=document.getElementById('veeBox').style.display==='block'?'none':'block'">💜</button>
+<div class="vee-box" id="veeBox"><b>Vee 💜 Internet Assistant</b><button onclick="document.getElementById('veeBox').style.display='none'" style="float:right;background:#242424;color:#fff;border:none;padding:6px 10px;border-radius:20px">X</button><div class="chat" id="chat"><div class="msg veeMsg"><b>Vee:</b> Type any song - I search internet myself, no Audiomack!</div></div><div class="vee-in"><input id="userInput" placeholder="Ask Vee to search internet..."><button onclick="talk()">Send</button></div></div>
+<div class="player"><b id="pTitle">No song playing - Search internet or tap song</b><p id="pArtist" style="color:#a7a7a7;font-size:13px">Vibra Internet Engine</p><audio id="miniAudio" controls style="width:100%;margin-top:6px"></audio></div>
 <script>
 let songs=[
-{title:"Midnight Groove - FULL",artist:"Bravin",mood:"chill",cat:"Gengetone",type:"mp3",url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",video:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",img:"https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400",lyrics:"Midnight groove, we shining bright\nNairobi nights, we own the night\nFULL SONG - No 30 sec limit"},
-{title:"Electric Pulse - FULL",artist:"Bravin",mood:"energetic",cat:"Amapiano",type:"mp3",url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",video:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",img:"https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400",lyrics:"Electric pulse, feel the beat\nEverybody move your feet"},
-{title:"Nairobi Nights - FULL",artist:"Bravin",mood:"focus",cat:"Dancehall",type:"mp3",url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",video:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",img:"https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400",lyrics:"Nairobi nights, dancehall king\nKingston to Nairobi, we sing"},
-{title:"Mtaa Vibe - FULL",artist:"Bravin",mood:"chill",cat:"Amapiano",type:"mp3",url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",video:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",img:"https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=400",lyrics:"Mtaa vibe, piano log drum\nEverybody dancing, here we come"},
-{title:"Blessings - FULL",artist:"Bravin",mood:"focus",cat:"Gospel",type:"mp3",url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3",video:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",img:"https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=400",lyrics:"Blessings on blessings, every day\nThank you Lord, we pray"},
-{title:"Street Anthem - FULL",artist:"Bravin",mood:"energetic",cat:"Gengetone",type:"mp3",url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3",video:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerTrips.mp4",img:"https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?w=400",lyrics:"Street anthem, from the hood\nWe made it, we good"}
+{title:"Midnight Groove - FULL",artist:"Bravin",cat:"Gengetone",type:"mp3",src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",video:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",img:"https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400",lyrics:"Midnight groove, we shining bright\nFULL SONG"},
+{title:"Electric Pulse - FULL",artist:"Bravin",cat:"Amapiano",type:"mp3",src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",video:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",img:"https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400",lyrics:"Electric pulse, feel the beat"},
+{title:"Nairobi Nights - FULL",artist:"Bravin",cat:"Dancehall",type:"mp3",src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",video:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",img:"https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400",lyrics:"Nairobi nights, dancehall king"},
+{title:"Mtaa Vibe - FULL",artist:"Bravin",cat:"Amapiano",type:"mp3",src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",video:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",img:"https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=400",lyrics:"Mtaa vibe, piano log drum"},
+{title:"Blessings - FULL",artist:"Bravin",cat:"Gospel",type:"mp3",src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3",video:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",img:"https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=400",lyrics:"Blessings on blessings"},
+{title:"Street Anthem - FULL",artist:"Bravin",cat:"Gengetone",type:"mp3",src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3",video:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerTrips.mp4",img:"https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?w=400",lyrics:"Street anthem, from the hood"}
 ];
-let currentIndex=0,isAdmin=false;
-const trackListEl=document.getElementById("trackList");
-const audioPlayer=document.getElementById("audioPlayer");
-const currentTitle=document.getElementById("currentTitle");
-const currentArtist=document.getElementById("currentArtist");
-
-function loadTracks(list){
-trackListEl.innerHTML="";
-if(list.length===0){document.getElementById("status").style.display="block";document.getElementById("status").innerText="No local FULL song found. Use YouTube box below for FULL Vybz Kartel.";return}
-document.getElementById("status").style.display="none";
-list.forEach((song)=>{
-let idx=songs.indexOf(song);
-let card=document.createElement("div");card.className="track-card";card.id=`track-${idx}`;
-card.innerHTML=`<div class="track-info"><img src="${song.img}"><div><h3>${song.title}</h3><p>${song.artist} • #${song.mood} • ${song.cat} • FULL</p></div></div><span class="play-badge">Play</span>`;
-card.onclick=()=>playSong(idx);trackListEl.appendChild(card);
-});
-}
-function playSong(index){
-currentIndex=index;let song=songs[index];
-document.querySelectorAll(".track-card").forEach(c=>c.classList.remove("active"));
-let el=document.getElementById(`track-${index}`);if(el)el.classList.add("active");
-currentTitle.textContent=song.title;currentArtist.textContent=song.artist+" • FULL";
-let bp=document.getElementById("bigPlayer");bp.style.display="block";
-document.getElementById("bigImg").src=song.img;
-document.getElementById("bigTitle").innerText=song.title;
-document.getElementById("bigArtist").innerText=song.artist+" • "+song.cat+" • FULL";
-document.getElementById("lyricsBox").innerText=song.lyrics;
-let yt=document.getElementById("bigYT");let vid=document.getElementById("bigVideo");
-if(song.type==="youtube"){audioPlayer.style.display="none";vid.style.display="none";yt.style.display="block";yt.src="https://www.youtube.com/embed/"+song.ytId+"?autoplay=1";document.getElementById("bigImg").style.display="none";}
-else{yt.style.display="none";yt.src="";audioPlayer.style.display="block";document.getElementById("bigImg").style.display="block";audioPlayer.src=song.url;audioPlayer.play().catch(()=>{});vid.src=song.video;}
-window.scrollTo(0,bp.offsetTop-80);
-}
-function toggleLyrics(){let l=document.getElementById("lyricsBox");l.style.display=l.style.display==="none"?"block":"none"}
-function toggleVideo(){let v=songs[currentIndex];if(v.type==="youtube"){let yt=document.getElementById("bigYT");yt.style.display=yt.style.display==="none"?"block":"none";return}let vid=document.getElementById("bigVideo");let img=document.getElementById("bigImg");if(vid.style.display==="block"){vid.style.display="none";vid.pause();img.style.display="block"}else{img.style.display="none";vid.style.display="block";vid.play().catch(()=>{})}}
-function nextSong(){playSong((currentIndex+1)%songs.length)}
-function prevSong(){playSong((currentIndex-1+songs.length)%songs.length)}
-function getYTId(url){let m=url.match(/(?:youtube\.com\/.*v=|youtu\.be\/|youtube\.com\/shorts\/)([^&\s]+)/);return m?m[1]:null}
-function playYouTube(){
-let link=document.getElementById("ytLink").value.trim();let title=document.getElementById("ytTitle").value.trim()||"YouTube Song - FULL";let id=getYTId(link);
-if(!id){alert("Paste real YouTube link");return}
-let v={title:title,artist:"YouTube - FULL",mood:"party",cat:"YouTube",type:"youtube",ytId:id,url:"",video:"",img:"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg",lyrics:"FULL SONG from YouTube.\nYouTube pays artist, so legal.\nTitle: "+title};
-songs.unshift(v);loadTracks(songs);playSong(0);alert("FULL song added! Playing now.");
-}
-function searchYouTube(){let q=document.getElementById("search").value.trim()||document.getElementById("ytTitle").value.trim()||"Vybz Kartel";window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(q),"_blank")}
+let currentIndex=0;
+function cardHTML(v,i){return `<div class="card" onclick="playSong(${i})"><div class="thumb"><img src="${v.img}"><span>▶️</span></div><b>${v.title}</b><p>${v.artist} • ${v.cat} • FULL</p><button onclick="event.stopPropagation();playSong(${i})">▶ Play FULL • Lyrics • Video</button></div>`}
+function render(list){let g=document.getElementById('grid');g.innerHTML='';list.forEach(v=>{g.innerHTML+=cardHTML(v,songs.indexOf(v))})}
+function quickSearch(q){document.getElementById('search').value=q;doSearch()}
 async function doSearch(){
-let q=document.getElementById("search").value.trim();if(!q){loadTracks(songs);return}
-document.getElementById("suggest").style.display="none";
+let q=document.getElementById('search').value.trim();if(!q){render(songs);return}
+document.getElementById('sectionTitle').innerText='🌐 Internet Results for "'+q+'"';
+document.getElementById('heroText').innerText='Searching internet itself for: '+q+' ...';
+document.getElementById('status').style.display='block';document.getElementById('status').innerText='🌐 Vibra is searching internet itself... Jamendo + Internet Archive + YouTube...';
 let local=songs.filter(s=>s.title.toLowerCase().includes(q.toLowerCase())||s.artist.toLowerCase().includes(q.toLowerCase())||s.lyrics.toLowerCase().includes(q.toLowerCase()));
-try{
-let res=await fetch("https://api.jamendo.com/v3.0/tracks/?client_id=56d30c95&format=json&limit=10&search="+encodeURIComponent(q)+"&include=musicinfo");
-let data=await res.json();
-let net=(data.results||[]).map(r=>({title:r.name+" - FULL",artist:r.artist_name,mood:"free",cat:"Free Music",type:"mp3",url:r.audio,video:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",img:r.image||"https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400",lyrics:"FULL SONG from Jamendo Free Music.\nArtist: "+r.artist_name+"\nDuration: "+r.duration+" sec"}));
-let combined=[...local,...net];
-if(combined.length===0){loadTracks([]);return}
-combined.forEach(v=>{if(songs.indexOf(v)===-1)songs.push(v)});
-loadTracks(combined);
-}catch(e){loadTracks(local)}
+let all=[...local];
+// 1. JAMENDO - Vibra goes to internet itself, free full songs
+try{let r=await fetch('https://api.jamendo.com/v3.0/tracks/?client_id=56d30c95&format=json&limit=10&search='+encodeURIComponent(q)+'&include=musicinfo');let d=await r.json();(d.results||[]).forEach(x=>{all.push({title:x.name+' - FULL',artist:x.artist_name,cat:'Internet • Jamendo',type:'mp3',src:x.audio,video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',img:x.image||'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400',lyrics:'FULL SONG from Internet (Jamendo).\nArtist: '+x.artist_name+'\nDuration: '+x.duration+' sec\nFound by Vibra itself, no Audiomack.'})})}catch(e){}
+// 2. INTERNET ARCHIVE - open library, full songs
+try{let r2=await fetch('https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'+AND+mediatype:audio&fl[]=identifier,title,creator&rows=8&output=json');let d2=await r2.json();(d2.response.docs||[]).forEach(doc=>{all.push({title:(doc.title||'Archive Song')+' - FULL',artist:doc.creator||'Internet Archive',cat:'Internet • Archive',type:'mp3',src:'https://archive.org/download/'+doc.identifier+'/'+doc.identifier+'.mp3',video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',img:'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400',lyrics:'FULL SONG from Internet Archive.\nFound by Vibra itself.\nTitle: '+(doc.title||'')})})}catch(e){}
+document.getElementById('status').style.display='none';
+if(all.length===0){document.getElementById('status').style.display='block';document.getElementById('status').innerText='No free full song found for "'+q+'". For copyrighted artists like Vybz Kartel, tap SEARCH ON YOUTUBE below - Vibra will play FULL from YouTube internet.';render([]);return}
+all.forEach(v=>{if(songs.indexOf(v)===-1)songs.push(v)});
+render(all);
+// 3. If user searched a big copyrighted artist, tell them YouTube is the internet way
+if(q.toLowerCase().includes('vybz')||q.toLowerCase().includes('kartel')||q.toLowerCase().includes('diamond')||q.toLowerCase().includes('burna')){
+document.getElementById('status').style.display='block';document.getElementById('status').innerText='For "'+q+'" - full copyrighted songs live on YouTube internet. Tap "SEARCH THIS ON YOUTUBE" in Admin box, copy link, Vibra plays FULL.';
 }
-function quickSearch(q){document.getElementById("search").value=q;doSearch()}
-function login(){if(confirm("Login as Boss Bravin?")){isAdmin=true;document.getElementById("adminStatus").innerText="✅ Logged in";document.getElementById("uploadBox").style.display="block"}}
-function addSong(){let t=document.getElementById("vTitle").value.trim();let a=document.getElementById("vArtist").value.trim()||"Bravin";let cat=document.getElementById("vCat").value.trim()||"Gengetone";let l=document.getElementById("vLink").value.trim();let lyr=document.getElementById("vLyrics").value.trim()||"Lyrics coming soon...";if(!t||!l){alert("Need title + .mp3");return}songs.unshift({title:t+" - FULL",artist:a,mood:"new",cat:cat,type:"mp3",url:l,video:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",img:"https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400",lyrics:lyr});loadTracks(songs);alert("FULL song added!")}
-
-// Vee
-const veeDrawer=document.getElementById("veeDrawer");
-const veeMessages=document.getElementById("veeMessages");
-const veeInput=document.getElementById("veeInput");
-function toggleVee(){veeDrawer.classList.toggle("open")}
-function handleEnter(e){if(e.key==="Enter")sendMessage()}
-function addChatBubble(text,sender){let d=document.createElement("div");d.className=`msg ${sender}`;d.textContent=text;veeMessages.appendChild(d);veeMessages.scrollTop=veeMessages.scrollHeight}
-function sendMessage(){
-let text=veeInput.value.trim();if(!text)return;addChatBubble(text,"user");veeInput.value="";
-let lower=text.toLowerCase();
-if(lower.includes("chill")||lower.includes("midnight")){playSong(0);addChatBubble("Playing 'Midnight Groove' for a chill vibe! FULL song.", "vee");return}
-if(lower.includes("energetic")||lower.includes("party")){playSong(1);addChatBubble("Turning up 'Electric Pulse' for you! FULL.", "vee");return}
-if(lower.includes("stop")||lower.includes("pause")){audioPlayer.pause();addChatBubble("Paused your music.", "vee");return}
-if(lower.includes("vybz")||lower.includes("kartel")){addChatBubble("For FULL Vybz Kartel: Paste his YouTube link in the YouTube box below. I removed 30-sec iTunes, now it's FULL via YouTube.", "vee");return}
-setTimeout(()=>{addChatBubble("I searched '"+text+"' for you. Type it in the top search bar and tap Search - I find FULL songs.", "vee");document.getElementById("search").value=text;doSearch()},400);
 }
-let sugList=["Vybz Kartel","Diamond Platnumz","Bravin","Gengetone","Amapiano","Burna Boy","Gospel"];
-document.getElementById("search").addEventListener("input",e=>{
-let q=e.target.value.toLowerCase();let sug=document.getElementById("suggest");
-if(!q){sug.style.display="none";loadTracks(songs);return}
-let m=sugList.filter(s=>s.toLowerCase().includes(q));
-if(m.length===0){sug.style.display="none"}else{sug.style.display="block";sug.innerHTML=m.map(x=>`<div onclick="quickSearch('${x}')">🔍 ${x}</div>`).join("")}
-});
-document.getElementById("search").addEventListener("keypress",e=>{if(e.key==="Enter")doSearch()});
-loadTracks(songs);
+function searchYouTube(){let q=document.getElementById('search').value.trim()||'Vybz Kartel';window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank')}
+function playSong(i){currentIndex=i;let v=songs[i];document.getElementById('pTitle').innerText=v.title+' - '+v.artist;document.getElementById('pArtist').innerText=v.cat+' • FULL • Internet';let bp=document.getElementById('bigPlayer');bp.style.display='block';document.getElementById('bigImg').src=v.img;document.getElementById('bigTitle').innerText=v.title;document.getElementById('bigArtist').innerText=v.artist+' • '+v.cat+' • FULL';document.getElementById('lyricsBox').innerText=v.lyrics;let yt=document.getElementById('bigYT');let vid=document.getElementById('bigVideo');let mini=document.getElementById('miniAudio');let ba=document.getElementById('bigAudio');if(v.type==='youtube'){ba.style.display='none';mini.style.display='none';vid.style.display='none';yt.style.display='block';yt.src='https://www.youtube.com/embed/'+v.ytId+'?autoplay=1';document.getElementById('bigImg').style.display='none'}else{yt.style.display='none';yt.src='';ba.style.display='block';mini.style.display='block';document.getElementById('bigImg').style.display='block';ba.src=v.src;ba.play().catch(()=>{});mini.src=v.src;mini.play().catch(()=>{});vid.src=v.video}window.scrollTo(0,bp.offsetTop-80)}
+function toggleLyrics(){let l=document.getElementById('lyricsBox');l.style.display=l.style.display==='none'?'block':'none'}
+function toggleVideo(){let v=songs[currentIndex];if(v.type==='youtube'){let yt=document.getElementById('bigYT');yt.style.display=yt.style.display==='none'?'block':'none';return}let vid=document.getElementById('bigVideo');let img=document.getElementById('bigImg');if(vid.style.display==='block'){vid.style.display='none';vid.pause();img.style.display='block'}else{img.style.display='none';vid.style.display='block';vid.play().catch(()=>{})}}
+function nextSong(){playSong((currentIndex+1)%songs.length)}function prevSong(){playSong((currentIndex-1+songs.length)%songs.length)}
+function login(){if(confirm('Login as Boss Bravin?')){document.getElementById('adminStatus').innerText='✅ Logged in';document.getElementById('uploadBox').style.display='block'}}
+function addSong(){let t=document.getElementById('vTitle').value.trim();let a=document.getElementById('vArtist').value.trim()||'Bravin';let cat=document.getElementById('vCat').value.trim()||'Gengetone';let l=document.getElementById('vLink').value.trim();let lyr=document.getElementById('vLyrics').value.trim()||'Lyrics soon...';if(!t||!l){alert('Need title + .mp3');return}songs.unshift({title:t+' - FULL',artist:a,cat:cat,type:'mp3',src:l,video:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',img:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400',lyrics:lyr});render(songs);alert('Song added!')}
+function talk(){let i=document.getElementById('userInput');let txt=i.value.trim();if(!txt)return;let c=document.getElementById('chat');let d=document.createElement('div');d.className='msg userMsg';d.innerText=txt;c.appendChild(d);document.getElementById('search').value=txt;doSearch();i.value='';setTimeout(()=>{let d2=document.createElement('div');d2.className='msg veeMsg';d2.innerHTML='<b>Vee:</b> I searched internet myself for '+txt+'. No Audiomack.';c.appendChild(d2)},500)}
+document.getElementById('search').addEventListener('keypress',e=>{if(e.key==='Enter')doSearch()});
+document.getElementById('userInput').addEventListener('keypress',e=>{if(e.key==='Enter')talk()});
+render(songs);
 </script>
 </body>
 </html>
